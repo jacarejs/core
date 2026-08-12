@@ -34,7 +34,7 @@ Official language support for [Jacaré](https://github.com/jacarejs/core) `.jcr`
 | **Syntax highlighting** | JavaScript module body, `view` / `style` / `contract` blocks, directives, HTML, and bindings |
 | **TypeScript** | `// @jacare-ts` turns the script region into `source.ts`; sibling `*.jcr.ts` uses full TypeScript mode |
 | **Jacaré scope themes** | Optional dark/light themes that color `@jacare-ts`, `#if`/`#for`, `<view>`/`<contract>`, and mesh addresses |
-| **Pulse Mesh** | Highlight `${@bag/key}` / `${@route/key}`; **hover** shows bag / key / `createBag` file; **Go to Definition** jumps to the bag; snippets for bags, links, and route sugar |
+| **Pulse Mesh** | Highlight `${@bag/key}` / `${@route/key}` / `${@search/key}`; **hover** shows bag / key / resolve expr; **Go to Definition** jumps to the bag (not for reserved `route` / `search`); snippets for bags, links, and route/search sugar |
 | **Compile diagnostics** | On open/edit/save, `compile()` errors appear in the Problems panel (click to jump to the line) |
 | **Template directives** | `#if`, `#elif`, `#else`, `#end`, `#case`, `#when`, `#for` (and `@if` / `@each` aliases) · `jacare-when` |
 | **Template contracts** | Colored `export <contract>` tags plus `props` / `pulses` / `slots` / `emits` / `forwards` / `links` (`from` / `mode`) |
@@ -90,6 +90,7 @@ In a `.jcr` file, type a prefix and accept the suggestion (`Tab` / `Enter`). Sni
 | `jcr-bag-read` | — | `${cart.count()}` — Mesh Port via import |
 | `jcr-mesh` | `jcr-at`, `@bag` | `${@cart/count}` — address sugar via `getBag` |
 | `jcr-route` | `@route` | `${@route/id}` — active nav param via `getRouteParam` |
+| `jcr-search` | `@search` | `${@search/q}` — active search via `getRouteSearch` |
 | `jcr-mesh-click` | `@bag-click` | `on-click=${@cart/clear}` |
 | `jcr-links` | `contract-links` | Contract `links` + view alias (no bag import) |
 | `jcr-import` | `import-jacare` | `import { … }` including `createBag` / `getBag` / `getRouteParam` / `ripple` |

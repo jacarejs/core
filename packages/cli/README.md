@@ -95,6 +95,7 @@ Open `http://localhost:3000` — the dev server starts with hot reload for `.jcr
 | `jacare check` | Compile-check all `.jcr` files |
 | `jacare check --routes` | Same + static `jacare-go` vs `createNav` screens |
 | `jacare why <file.jcr:line>` | Static Binding IR sites for a template line |
+| `jacare bake` | Static HTML per route → `dist-bake/` (`bake.routes` in config) |
 | `jacare help` | Show help |
 
 ### Vite-based templates
@@ -235,6 +236,7 @@ jacare check
 jacare check --bindings
 jacare check --routes
 jacare why src/Shop.jcr:12
+jacare bake
 ```
 
 ```
@@ -253,8 +255,11 @@ Compile errors print **file:line:column** plus a source snippet (`^` under the b
 - missing `required` props and pulse props
 - `model: true` props must use `bind-name` (not `:name`)
 - soft static type checks (`boolean` / `number` / `object`)
+- soft URL-attr warnings when dynamic `href` / `src` / … lack `safeUrl(...)`
 
 `jacare check --routes` (opt-in) also scans `createNav({ screens })` keys and static `jacare-go="/…"` targets. Dynamic links are skipped; unmatched literals fail CI.
+
+`jacare bake` (opt-in) writes static HTML per `bake.routes` in `jacare.config.js` → `dist-bake/`.
 
 Exit code `1` if any compile, contract, or (with `--routes`) route issue is found — ready for CI:
 

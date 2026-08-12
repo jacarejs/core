@@ -494,11 +494,14 @@ nav.warm('/about')
 | `where` | `Signal<NavPlace>` — reactive current place (`.peek` for untracked read) |
 | `createRoute(nav.where)` | `route.path` / `route.param(name)` / `route.search(name)` |
 | `getRouteParam(name)` | Getter for `${@route/name}` sugar |
+| `getRouteSearch(name)` | Getter for `${@search/name}` sugar |
 | `routeHref(pattern, params?, search?)` | Build paths for `jacare-go` / `href` (`:name` / `:name*` tokens) |
 
-`createNav({ base: '/app' })` sets the URL prefix for all screens.
+`createNav({ base: '/app' })` sets the URL prefix for all screens. Matching uses a path boundary — `/app` does not swallow `/application`.
 
-Template sugar: `${@route/id}` · focus: `data-jacare-focus` + `nav.go(path, { focus: true })`.
+Template sugar: `${@route/id}` · `${@search/q}` · focus: `data-jacare-focus` + `nav.go(path, { focus: true })`.
+
+URL attrs (`:href` / `:src` / `:action`) are unsanitized by default — wrap user input with `safeUrl(...)`.
 
 Full guide and use cases: [api.md §11](api.md#11-navigation). Lab: [`/nav`](https://jacarejs.github.io/core/lab/#/nav).
 

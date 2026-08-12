@@ -92,7 +92,10 @@ view`
 | `form.valid` | Computed — no field errors |
 | `form.validate()` | Run validators, return boolean |
 | `form.reset()` | Restore initial values |
-| `form.handleSubmit(fn)` | `on-submit` handler |
+| `form.handleSubmit(fn)` | `on-submit` handler (safe to destructure) |
+| `form.dispose()` | Stop field effects / form computeds (dynamic forms) |
+
+Number `bind-value` keeps number pulses. Prefer `safeUrl(...)` for user-controlled `:href` / `:src`.
 
 ## Compiler
 

@@ -806,9 +806,13 @@ jacare check --bindings      # print IR binding sites
 jacare check --routes        # static jacare-go vs createNav screens
 jacare check --no-style      # silence style hints
 jacare check --strict-style  # fail CI on style warnings
+
+jacare bake                  # static HTML per bake.routes → dist-bake/
 ```
 
 `jacare check` compiles every `.jcr` and validates **contracts** + **Mesh links** vs published bags. Errors include a **source snippet**. `--routes` is opt-in. Exit code `1` on failure — use in CI.
+
+`jacare bake` reads `bake.routes` from `jacare.config.js`, calls each page’s `render()`, and writes `dist-bake/**/index.html` for crawler-friendly hosting.
 
 ### 9.5 Lab (this repo)
 

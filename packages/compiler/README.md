@@ -185,9 +185,11 @@ Contract **`pulses`** unwrap bare names (`#if open` → `open()`). Attribute for
 <p jacare-when={error()} role="alert">${error}</p>
 ```
 
-### Route address sugar
+### Route / search address sugar
 
-`${@route/id}` compiles to `getRouteParam('id')` (active nav params). Keep `createRoute(nav.where)` for JS. Reserved bag id `route` is not collected as a Mesh port.
+`${@route/id}` compiles to `getRouteParam('id')` (active nav params).  
+`${@search/q}` compiles to `getRouteSearch('q')` (active `?q=`).  
+Keep `createRoute(nav.where)` for JS. Reserved bag ids `route` and `search` are not collected as Mesh ports.
 
 ### Keyed lists
 

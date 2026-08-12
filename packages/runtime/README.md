@@ -365,9 +365,11 @@ export const route = createRoute(nav.where)
 route.param('id')()
 route.search('q')()
 
-// Template sugar ${@route/id} uses the same active nav:
+// Template sugar ${@route/id} / ${@search/q} uses the same active nav:
 const id = getRouteParam('id')
+const q = getRouteSearch('q')
 id()
+q()
 
 // One-shot from a NavContext (title / mount), not a subscription:
 title: (ctx) => `Item · ${routeParam(ctx, 'id') ?? '…'}`
@@ -381,6 +383,7 @@ In templates:
 
 ```html
 <p>${@route/id}</p>
+<p>${@search/q}</p>
 <h1 data-jacare-focus tabindex="-1">Settings</h1>
 ```
 

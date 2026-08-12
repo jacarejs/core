@@ -104,7 +104,7 @@ public/
 
 ```bash
 yarn build          # build all packages
-yarn test           # run tests (388 tests)
+yarn test           # run tests (404 tests)
 yarn bench          # CPW vs runtime microbenchmarks
 yarn typecheck      # TypeScript check
 yarn changelog      # preview unreleased notes from commits

@@ -2690,11 +2690,13 @@ jacare build
 | `jacare check --routes` | Also verify static `jacare-go="/…"` targets against `createNav` screens |
 | `jacare check --no-style` | Skip soft style hints (redundant `${() => …}`) |
 | `jacare check --strict-style` | Fail when style warnings are present |
+| `jacare bake` | Static HTML per route → `dist-bake/**/index.html` (needs `bake.routes` in config) |
 
 ```bash
 jacare compile src/app.jcr --watch
 jacare check --bindings
 jacare check --routes
+jacare bake
 ```
 
 ### `jacare.config.js`
@@ -2704,6 +2706,12 @@ export default {
   title: 'My App',
   port: 3000,
   base: '/',   // e.g. '/my-repo/' for GitHub Pages
+  bake: {
+    routes: {
+      '/': './src/pages/home.jcr',
+      '/about': './src/pages/about.jcr',
+    },
+  },
 }
 ```
 
@@ -2850,7 +2858,7 @@ Jacaré apps and packages are tested with **Vitest** and **happy-dom**.
 | DevTools registry | `enableDevtools()` + `getPulseGraph()` in tests |
 
 ```bash
-yarn test          # monorepo — 388 tests
+yarn test          # monorepo — 404 tests
 ```
 
 Full guide: [testing.md](testing.md)
@@ -3215,7 +3223,7 @@ You write `.jcr` syntax; the compiler imports `bindText`, `bindAttribute`, `bind
 ```javascript
 import {
   createNav, lazy, screen,
-  createRoute, getRouteParam, routeHref, routeParam, routeSearch,
+  createRoute, getRouteParam, getRouteSearch, routeHref, routeParam, routeSearch,
   setNavTitle, getNavTitle,
 } from '@jacare/core'
 ```
@@ -3271,16 +3279,19 @@ route.param('id')()
 route.search('q')()
 ```
 
-**`${@route/id}` / `getRouteParam`** — template sugar (nav must be attached)
+**`${@route/id}` / `getRouteParam`** · **`${@search/q}` / `getRouteSearch`** — template sugar (nav must be attached)
 
 ```html
 <p>${@route/id}</p>
+<p>${@search/q}</p>
 ```
 
 ```javascript
-import { getRouteParam } from '@jacare/core'
+import { getRouteParam, getRouteSearch } from '@jacare/core'
 const id = getRouteParam('id')
+const q = getRouteSearch('q')
 id()
+q()
 ```
 
 **`routeParam` / `routeSearch`** — one-shot reads from a `NavContext`
@@ -3735,8 +3746,9 @@ export <contract>
 |---------|--------|
 | State in a page | `pulse`, `derive`, `effect` / `watch`, `batch` (and opt-in `enablePatience` / `flushSync`) from `@jacare/core` |
 | Shared cart / theme | `createBag`, `getBag`, `ripple` |
-| Router | `createNav`, `lazy`, `createRoute`, `getRouteParam`, `setNavTitle` |
-| Form | `createForm` |
+| Router | `createNav`, `lazy`, `createRoute`, `getRouteParam`, `getRouteSearch`, `setNavTitle` |
+| Form | `createForm` (incl. `dispose`, destructurable `handleSubmit`) |
+| Safe URL | `safeUrl` |
 | Screen hooks + DevTools Scope | `createLifecycle`, `registerScope` |
 | Overlay UI | `connectJacareDevtools` from `@jacare/devtools` |
 | SSR string | `render` from `.jcr` + `renderToString` from core |
