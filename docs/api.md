@@ -1678,7 +1678,9 @@ $color: #003030;
 
 `createNav` is a layout + screen router: the shell stays mounted, screens swap inside `[jacare-frame]`, and URL changes update a reactive `nav.where` signal. There is no virtual DOM router and no separate `link()` helper — in-app links use the `jacare-go` attribute.
 
-Live tutorial: **[Jacaré Lab → `/nav`](https://jacarejs.github.io/core/lab/#/nav)** (`yarn lab:dev`). Param demo: [`/topic/:slug`](https://jacarejs.github.io/core/lab/#/topic/alpha).
+**The URL activates the screen.** After `nav.attach(root)`, the current address is the source of truth: refresh, bookmark, share, and open-in-new-tab all remount the matching screen — you do not call a separate “set page” API. Keep a real `href` next to `jacare-go` so progressive enhancement and shared links work.
+
+Live tutorial: **[Jacaré Lab → `/nav`](https://jacarejs.github.io/core/lab/#/nav)** (`yarn lab:dev`) — start with the **URL activates the app** card. Param demo: [`/topic/:slug`](https://jacarejs.github.io/core/lab/#/topic/alpha). Mesh across screens: **[Lab → `/bag`](https://jacarejs.github.io/core/lab/#/bag)** (“Mesh in 30s”).
 
 ### Imports
 
