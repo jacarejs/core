@@ -91,19 +91,13 @@ function advance() {
 
 function nextHref() {
   const next = nextLessonId(lessonId())
-  if (!next || !learning.isUnlocked(next)) {
-    const u = lesson()?.unitId
-    return u ? appHref(`/unit/${u}`) : appHref('/')
-  }
+  if (!next || !learning.isUnlocked(next)) return appHref('/')
   return appHref(`/lesson/${next}`)
 }
 
 function nextGo() {
   const next = nextLessonId(lessonId())
-  if (!next || !learning.isUnlocked(next)) {
-    const u = lesson()?.unitId
-    return u ? `/unit/${u}` : '/'
-  }
+  if (!next || !learning.isUnlocked(next)) return '/'
   return `/lesson/${next}`
 }
 
@@ -113,9 +107,9 @@ export <view>
       <header class="hero hero-compact">
         <a
           class="back"
-          jacare-go=${() => `/unit/${lesson()?.unitId}`}
-          :href=${() => appHref(`/unit/${lesson()?.unitId}`)}
-        >← ${t('backUnit')}</a>
+          jacare-go="/"
+          href=${appHref('/')}
+        >← ${t('backHome')}</a>
         <p class="kicker">${t('lesson')} · Lab ${() => lesson()?.lab ?? ''}</p>
         <h1 class="title">${() => tx(lesson().title)}</h1>
         <p class="tip"><strong>${t('tip')}:</strong> ${() => tx(lesson().tip)}</p>

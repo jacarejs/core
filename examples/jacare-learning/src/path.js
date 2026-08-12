@@ -21,14 +21,22 @@ function iconFor({ done, current, locked, isUnitEnd, unitIndex }) {
   return UNIT_FA[unitIndex % UNIT_FA.length] ?? 'circle'
 }
 
+function lessonIdOf(entry) {
+  if (entry == null) return null
+  if (typeof entry === 'string') return entry
+  return entry.id ?? null
+}
+
 function buildNode(id, index, unit, unitIndex) {
   const lesson = getLesson(id)
   if (!lesson) return null
   const done = learning.isDone(id)
   const unlocked = learning.isUnlocked(id)
   const locked = !unlocked
-  const isUnitStart = unit?.lessons[0] === id
-  const isUnitEnd = unit?.lessons[unit.lessons.length - 1] === id
+  const firstId = lessonIdOf(unit?.lessons?.[0])
+  const lastId = lessonIdOf(unit?.lessons?.[unit.lessons.length - 1])
+  const isUnitStart = firstId === id
+  const isUnitEnd = lastId === id
   return {
     id,
     index,
@@ -83,7 +91,10 @@ export function unitPathNodes(unitId) {
   const unit = getUnit(unitId)
   if (!unit) return []
   const unitIndex = Math.max(0, UNITS.findIndex((u) => u.id === unitId))
-  const raw = unit.lessons.map((id, index) => buildNode(id, index, unit, unitIndex))
+  const raw = unit.lessons.map((entry, index) => {
+    const id = lessonIdOf(entry)
+    return id ? buildNode(id, index, unit, unitIndex) : null
+  })
   return markCurrent(raw)
 }
 

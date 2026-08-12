@@ -83,8 +83,9 @@ export const learning = createBag('learning', () => {
   function unitProgress(unitId) {
     const unit = UNITS.find((u) => u.id === unitId)
     if (!unit) return { done: 0, total: 0 }
-    const done = unit.lessons.filter((id) => isDone(id)).length
-    return { done, total: unit.lessons.length }
+    const ids = unit.lessons.map((entry) => (typeof entry === 'string' ? entry : entry?.id)).filter(Boolean)
+    const done = ids.filter((id) => isDone(id)).length
+    return { done, total: ids.length }
   }
 
   function completeLesson(lessonId) {
