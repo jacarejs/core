@@ -189,7 +189,7 @@ export <view>
             ${() => t('xpPlus', { n: lesson()?.xp ?? 0 })}
           </p>
           <p class="msg msg-ok">${t('correct')}</p>
-          <a class="btn btn-primary" jacare-go=${nextGo} :href=${nextHref}>
+          <a class="btn btn-primary" jacare-go=${nextGo()} href=${nextHref()}>
             ${t('nextLesson')}
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
