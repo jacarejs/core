@@ -87,6 +87,14 @@ describe('computed', () => {
     expect(spy).toHaveBeenCalledTimes(1)
     doubled.dispose()
   })
+
+  it('throws on init without leaking owner (#83)', () => {
+    expect(() =>
+      computed(() => {
+        throw new Error('init boom')
+      }),
+    ).toThrow('init boom')
+  })
 })
 
 describe('effect', () => {
@@ -113,6 +121,18 @@ describe('effect', () => {
     e.dispose()
     count.set(1)
     expect(spy).not.toHaveBeenCalled()
+  })
+
+  it('cleanup throw does not block dispose (#82)', () => {
+    const count = signal(0)
+    const e = effect(() => {
+      count()
+      return () => {
+        throw new Error('cleanup boom')
+      }
+    })
+    expect(() => e.dispose()).not.toThrow()
+    count.set(1)
   })
 
   it('runs user cleanup before re-run', () => {

@@ -35,7 +35,15 @@ export function computed<T>(fn: () => T, options?: DevtoolsMeta): Computed<T> {
     devtools.recordValue(cell, value)
   }
 
-  refresh()
+  try {
+    refresh()
+  } catch (error) {
+    disposed = true
+    owner.clearDependencies()
+    devtools.disposeOwner(owner)
+    owner.dispose()
+    throw error
+  }
 
   const read = (): T => {
     if (disposed) return value

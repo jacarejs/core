@@ -18,8 +18,13 @@ export function effect(fn: () => void | (() => void), options?: EffectOptions): 
   const run = (): void => {
     if (disposed) return
     if (userCleanup) {
-      userCleanup()
+      const prev = userCleanup
       userCleanup = undefined
+      try {
+        prev()
+      } catch {
+        // cleanup must not block the next run or dispose
+      }
     }
     owner.clearDependencies()
     try {
@@ -44,8 +49,13 @@ export function effect(fn: () => void | (() => void), options?: EffectOptions): 
       if (disposed) return
       disposed = true
       if (userCleanup) {
-        userCleanup()
+        const prev = userCleanup
         userCleanup = undefined
+        try {
+          prev()
+        } catch {
+          // ignore cleanup errors on dispose
+        }
       }
       devtools.disposeOwner(owner)
       owner.dispose()
