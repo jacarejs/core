@@ -2338,9 +2338,12 @@ Jacaré is **SPA-first**. Server helpers exist for initial HTML; they are **not*
 |---------|--------|
 | `mount()` for interactive apps | ✅ Primary path |
 | `render()` → HTML string + binding state | ✅ For text-oriented SSR / bake experiments |
+| Dynamic attrs in initial HTML (`disabled=${…}`, `class-hot`, …) | ✅ Emitted on first paint |
 | Compiled `resume(target, state)` from the `.jcr` module | ✅ Prefer this in apps — re-wires what that module’s SSR emit marked |
 | `resumeBindings(target, state)` (core helper) | ⚠️ **Text only** — finds `[data-jacare-bind]` and calls `bindText`. Does **not** restore `class-*`, dynamic attrs, style vars, or models |
 | `renderToStream` | Splits already-built HTML into top-level chunks — **not** incremental render-as-you-go |
+| Mixed text (`Hello ${name}!`) resume markers | ❌ HTML may be correct; **static after SSR** until markers land |
+| Component-child SSR bindings / slots | ❌ Child `.html` only — **no** resume merge yet |
 | Class / attr / model parity after SSR | ❌ Not guaranteed — do not sell “universal SSR” yet |
 
 Prefer honest SPA (or static HTML per URL) over a half-hydrated page that flickers.
