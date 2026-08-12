@@ -307,7 +307,7 @@ export default {
       props: {
         title: 'Props from the host',
         lead:
-          'There is no live prop bridge yet — when host state changes, dispose and remount with new props. React, Vue, and Angular wrappers use the same remount pattern.',
+          'Plain props become live pulses by default — when host state changes, call island.update(next) (or dispose.update) without remounting. React, Vue, and Angular hosts use the same pattern.',
         label: 'Label:',
         mounted: 'mounted:',
       },
@@ -362,7 +362,7 @@ export default {
       },
       react: {
         title: 'React host wrapper',
-        lead: 'ref + useEffect: mount on mount, dispose on cleanup, remount when props change.',
+        lead: 'ref + useEffect: mount once, dispose on cleanup, call island.update when props change.',
       },
       vue: {
         title: 'Vue 3 host wrapper',

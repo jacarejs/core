@@ -104,15 +104,15 @@ public/
 
 ```bash
 yarn build          # build all packages
-yarn test           # run tests (383 tests)
+yarn test           # run tests (388 tests)
 yarn bench          # CPW vs runtime microbenchmarks
 yarn typecheck      # TypeScript check
 yarn changelog      # preview unreleased notes from commits
 yarn changelog:check # validate CHANGELOG.md structure
 yarn example:build  # build jacare-todo example
-yarn showcase:build # build jacare-showcase example
 yarn lab:dev        # interactive API tutorial (jacare-lab)
-yarn lab:build      # build jacare-lab
+yarn lab:build      # build jacare-lab (also in CI)
+yarn showcase:build # build jacare-showcase example (optional local)
 yarn studio:dev     # live shareable playground (jacare-studio)
 yarn studio:build   # build jacare-studio
 jacare check                # compile all .jcr files (from app root)

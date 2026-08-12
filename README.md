@@ -100,7 +100,7 @@ Open `http://localhost:3000` (create-jacare or `jacare new`) — a reactive coun
 | | |
 |---|---|
 | First screen | **~15 lines** in `src/app.jcr` |
-| Scaffold | **8 files** — `app.jcr`, `boot.js`, `index.html`, Vite config |
+| Scaffold | **10 files** — `app.jcr`, `boot.js`, `index.html`, Vite config, `jacare.config.js`, … |
 | Runtime | **~1.2 KB gzip** (core reactivity; DOM helpers added per use) |
 
 ```javascript
@@ -245,7 +245,7 @@ No provider. No props drilling. Open **Lab → Pulse bags** for the architecture
 
 ## Packages
 
-Published under the [`@jacare`](https://www.npmjs.com/search?q=scope:jacare) scope on npm (**v0.1.15**):
+Published under the [`@jacare`](https://www.npmjs.com/search?q=scope:jacare) scope on npm (**v0.1.16**):
 
 | Package | Badges | Description |
 |---------|--------|-------------|

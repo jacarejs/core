@@ -311,7 +311,7 @@ export default {
       props: {
         title: 'Props desde el host',
         lead:
-          'Todavía no hay puente reactivo de props — cuando cambia el estado del host, descarta y vuelve a montar con las nuevas props. Los wrappers de React, Vue y Angular usan el mismo patrón.',
+          'Las props simples se convierten en pulses en vivo por defecto — cuando cambia el estado del host, llama island.update(next) (o dispose.update) sin remontar. Los hosts React, Vue y Angular usan el mismo patrón.',
         label: 'Label:',
         mounted: 'montada:',
       },
@@ -371,7 +371,7 @@ export default {
       react: {
         title: 'Wrapper anfitrión en React',
         lead:
-          'ref + useEffect: monta al montar, descarta en la limpieza y vuelve a montar cuando cambian las props.',
+          'ref + useEffect: monta una vez, descarta en la limpieza y llama island.update cuando cambian las props.',
       },
       vue: {
         title: 'Wrapper anfitrión en Vue 3',
