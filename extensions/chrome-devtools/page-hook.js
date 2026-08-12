@@ -2,6 +2,12 @@
   const SOURCE_PAGE = 'jacare-devtools-page'
   const SOURCE_CONTENT = 'jacare-devtools-content'
   const PROTOCOL = 3
+  const BRIDGE_TOKEN = globalThis.__JACARE_DEVTOOLS_BRIDGE__
+  try {
+    delete globalThis.__JACARE_DEVTOOLS_BRIDGE__
+  } catch {
+    globalThis.__JACARE_DEVTOOLS_BRIDGE__ = undefined
+  }
 
   function reply(requestId, payload) {
     window.postMessage(
@@ -11,7 +17,7 @@
         requestId,
         payload,
       },
-      '*',
+      window.location.origin,
     )
   }
 
@@ -254,6 +260,7 @@
     if (event.source !== window) return
     const data = event.data
     if (!data || data.source !== SOURCE_CONTENT || data.kind !== 'request') return
+    if (!BRIDGE_TOKEN || data.token !== BRIDGE_TOKEN) return
     Promise.resolve(handle(data.message))
       .then((payload) => reply(data.requestId, payload))
       .catch((error) =>
@@ -267,6 +274,6 @@
       kind: 'ready',
       protocol: PROTOCOL,
     },
-    '*',
+    window.location.origin,
   )
 })()
