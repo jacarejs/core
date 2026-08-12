@@ -17,6 +17,7 @@ import {
   warmOnHoverCode,
   shellCode,
   useCasesCode,
+  urlActivatesCode,
 } from '../snippets/navigation.js'
 
 
@@ -163,6 +164,28 @@ export <view>
     </header>
 
     <Tip :text=${t('nav.tip')} />
+
+    <Demo
+      :title=${t('nav.urlActivates.title')}
+      :lead=${t('nav.urlActivates.lead')}
+      :code=${urlActivatesCode}
+    >
+      <div class="stack">
+        <ol class="nav-flow">
+          <li><strong>URL</strong> — ${t('nav.urlActivates.stepUrl')}</li>
+          <li><strong>createNav</strong> — ${t('nav.urlActivates.stepMatch')}</li>
+          <li><strong>jacare-go + href</strong> — ${t('nav.urlActivates.stepLink')}</li>
+          <li><strong>${'@route/slug'}</strong> — ${t('nav.urlActivates.stepRead')}</li>
+        </ol>
+        <p class="muted">${t('nav.urlActivates.try')}</p>
+        <div class="row">
+          <a class="btn" jacare-go="/topic/alpha" href=${appHref('/topic/alpha')}>/topic/alpha</a>
+          <a class="btn btn-outline" jacare-go="/topic/beta" href=${appHref('/topic/beta')}>/topic/beta</a>
+          <a class="btn btn-outline" jacare-go="/topic/gamma" href=${appHref('/topic/gamma')}>/topic/gamma</a>
+        </div>
+        <p class="muted">${t('nav.urlActivates.bookmark')}</p>
+      </div>
+    </Demo>
 
     <article class="nav-setup">
       <header class="nav-setup-head">

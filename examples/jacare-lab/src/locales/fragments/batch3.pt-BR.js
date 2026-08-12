@@ -245,8 +245,18 @@ const css = {
 const nav = {
   kicker: 'API §11',
   title: 'Navegação',
-  lead: 'createNav mantém um layout persistente em volta do jacare-frame. createRoute expõe uma leitura reativa de path, params e search para qualquer tela. Segue a API §11 — só APIs que já existem hoje.',
-  tip: 'Ordem de boot: createNav({ layout, screens, … }) → export route = createRoute(nav.where) → nav.attach(#app). Links usam jacare-go; o ativo recebe jacare-here. Texto completo: docs/api.md §11.',
+  lead: 'A URL ativa a tela. createNav mantém um layout persistente em volta do jacare-frame; createRoute expõe path, params e search. Favorito, compartilhar e abrir em nova aba funcionam porque o href é real.',
+  tip: 'Ordem de boot: createNav({ layout, screens, … }) → export route = createRoute(nav.where) → nav.attach(#app). A URL atual monta a tela correspondente — sem switch manual de “qual página?”. Links usam jacare-go; o ativo recebe jacare-here. Texto completo: docs/api.md §11.',
+  urlActivates: {
+    title: 'A URL ativa o app',
+    lead: 'Registre telas por path. Depois do nav.attach, a barra de endereço é a fonte da verdade — atualizar, favoritar e compartilhar reabrem a mesma tela.',
+    stepUrl: 'cole ou favorite /topic/alpha — não precisa clicar para escolher a tela',
+    stepMatch: 'casa /topic/:slug e monta o módulo no jacare-frame',
+    stepLink: 'navegação SPA no clique; mantenha href para compartilhar / nova aba',
+    stepRead: 'sugar de template lê o param ativo do path (igual a getRouteParam)',
+    try: 'Abra uma URL de tópico — o param vira a tela:',
+    bookmark: 'Copie a barra de endereço depois de chegar. Cole em outra aba — mesma tela, mesmo slug.',
+  },
   setup: {
     badge: 'como sobe',
     title: 'Fluxo inicial de rotas',

@@ -245,8 +245,18 @@ const css = {
 const nav = {
   kicker: 'API §11',
   title: 'Navigation',
-  lead: 'createNav keeps a persistent layout around jacare-frame. createRoute exposes a reactive read of path, params, and search for any screen. Matches API §11 — only APIs that ship today.',
-  tip: 'Boot order: createNav({ layout, screens, … }) → export route = createRoute(nav.where) → nav.attach(#app). Links use jacare-go; the active one gets jacare-here. Full write-up: docs/api.md §11.',
+  lead: 'The URL activates the screen. createNav keeps a persistent layout around jacare-frame; createRoute exposes path, params, and search. Bookmark, share, and open-in-new-tab work because href is real.',
+  tip: 'Boot order: createNav({ layout, screens, … }) → export route = createRoute(nav.where) → nav.attach(#app). The current URL mounts the matching screen — no manual “which page?” switch. Links use jacare-go; the active one gets jacare-here. Full write-up: docs/api.md §11.',
+  urlActivates: {
+    title: 'URL activates the app',
+    lead: 'Register screens by path. After nav.attach, the address bar is the source of truth — refresh, bookmark, and share all reopen the same screen.',
+    stepUrl: 'paste or bookmark /topic/alpha — no click required to pick the screen',
+    stepMatch: 'matches /topic/:slug and mounts that module into jacare-frame',
+    stepLink: 'SPA navigate on click; keep href so share / new-tab still work',
+    stepRead: 'template sugar reads the active path param (same as getRouteParam)',
+    try: 'Open a topic URL — the param becomes the screen:',
+    bookmark: 'Copy the address bar after you land. Paste it in another tab — same screen, same slug.',
+  },
   setup: {
     badge: 'how it boots',
     title: 'Initial routing flow',

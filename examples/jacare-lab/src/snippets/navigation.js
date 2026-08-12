@@ -50,6 +50,23 @@ export const route = createRoute(nav.where)
 // boot.js
 nav.attach(document.getElementById('app'))`
 
+export const urlActivatesCode = `// 1) Register the screen against a URL pattern
+screens: {
+  '/topic/:slug': {
+    use: lazy(() => import('./pages/topic-param.jcr')),
+    title: (ctx) => \`Topic · \${ctx.params.slug}\`,
+  },
+}
+
+// 2) Boot once — the current URL picks the screen
+nav.attach(document.getElementById('app'))
+
+// 3) Share / bookmark / open-in-new-tab all work with real hrefs
+<a jacare-go="/topic/alpha" href="/topic/alpha">alpha</a>
+
+// 4) Read the active param from the URL (no router hook)
+<p>\${@route/slug}</p>`
+
 export const routeCode = viewSnippet(
   `import { createRoute, routeHref } from '@jacare/core'
 import { nav } from './nav.js'

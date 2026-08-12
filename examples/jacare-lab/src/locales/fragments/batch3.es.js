@@ -245,8 +245,18 @@ const css = {
 const nav = {
   kicker: 'API §11',
   title: 'Navegación',
-  lead: 'createNav mantiene un layout persistente alrededor de jacare-frame. createRoute expone una lectura reactiva de path, params y search para cualquier pantalla. Sigue la API §11 — solo APIs que ya existen hoy.',
-  tip: 'Orden de arranque: createNav({ layout, screens, … }) → export route = createRoute(nav.where) → nav.attach(#app). Los enlaces usan jacare-go; el activo recibe jacare-here. Texto completo: docs/api.md §11.',
+  lead: 'La URL activa la pantalla. createNav mantiene un layout persistente alrededor de jacare-frame; createRoute expone path, params y search. Favorito, compartir y abrir en nueva pestaña funcionan porque el href es real.',
+  tip: 'Orden de arranque: createNav({ layout, screens, … }) → export route = createRoute(nav.where) → nav.attach(#app). La URL actual monta la pantalla correspondiente — sin switch manual de “¿qué página?”. Los enlaces usan jacare-go; el activo recibe jacare-here. Texto completo: docs/api.md §11.',
+  urlActivates: {
+    title: 'La URL activa la app',
+    lead: 'Registra pantallas por path. Tras nav.attach, la barra de dirección es la fuente de verdad — refrescar, guardar y compartir reabren la misma pantalla.',
+    stepUrl: 'pega o guarda /topic/alpha — no hace falta clic para elegir la pantalla',
+    stepMatch: 'coincide /topic/:slug y monta el módulo en jacare-frame',
+    stepLink: 'navegación SPA al clic; mantén href para compartir / nueva pestaña',
+    stepRead: 'el sugar de plantilla lee el param activo del path (igual que getRouteParam)',
+    try: 'Abre una URL de tema — el param se convierte en la pantalla:',
+    bookmark: 'Copia la barra de dirección al llegar. Pégala en otra pestaña — misma pantalla, mismo slug.',
+  },
   setup: {
     badge: 'cómo arranca',
     title: 'Flujo inicial de rutas',
