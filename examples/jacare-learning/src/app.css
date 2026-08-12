@@ -602,36 +602,59 @@ body {
   background: color-mix(in srgb, white 86%, var(--mist));
   border: 1px solid var(--line);
   box-shadow: 0 12px 28px rgba(6, 26, 20, 0.07);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   max-width: 17.5rem;
   width: 100%;
+  transform-origin: center;
+  animation:
+    card-in 0.58s cubic-bezier(0.2, 1.15, 0.3, 1) both,
+    card-float 3.4s ease-in-out 0.58s infinite;
+  animation-delay:
+    calc(var(--i) * 55ms),
+    calc(0.58s + var(--i) * 55ms);
 }
 
 .station.lane-left .station-card {
   grid-column: 1;
   justify-self: end;
+  --card-from-x: -1.1rem;
 }
 
 .station.lane-right .station-card {
   grid-column: 3;
   justify-self: start;
+  --card-from-x: 1.1rem;
 }
 
 .station-card:hover {
-  transform: translateY(-2px);
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.02);
   border-color: color-mix(in srgb, var(--leaf) 35%, var(--line));
-  box-shadow: 0 16px 34px rgba(6, 26, 20, 0.11);
+  box-shadow: 0 18px 36px rgba(6, 26, 20, 0.12);
 }
 
 .station-card:active {
-  transform: translateY(0);
+  transform: translateY(-1px) scale(1.01);
 }
 
 .station-card-locked {
-  opacity: 0.72;
+  opacity: 0.78;
   box-shadow: none;
   background: color-mix(in srgb, white 70%, var(--sand));
   cursor: not-allowed;
+  animation:
+    card-in 0.58s cubic-bezier(0.2, 1.15, 0.3, 1) both,
+    card-locked-float 3.8s ease-in-out 0.58s infinite;
+  animation-delay:
+    calc(var(--i) * 55ms),
+    calc(0.58s + var(--i) * 55ms);
+}
+
+.station-card-locked:hover {
+  animation-play-state: running;
+  transform: none;
+  border-color: var(--line);
+  box-shadow: none;
 }
 
 .station.current .station-card {
@@ -641,10 +664,22 @@ body {
   box-shadow:
     0 18px 36px rgba(15, 107, 56, 0.14),
     0 0 0 1px color-mix(in srgb, var(--leaf) 18%, transparent);
+  animation:
+    card-in 0.58s cubic-bezier(0.2, 1.15, 0.3, 1) both,
+    card-current-glow 2.4s ease-in-out 0.58s infinite;
+  animation-delay:
+    calc(var(--i) * 55ms),
+    calc(0.58s + var(--i) * 55ms);
 }
 
 .station.done .station-card {
   border-color: color-mix(in srgb, var(--lime) 40%, var(--line));
+  animation:
+    card-in 0.58s cubic-bezier(0.2, 1.15, 0.3, 1) both,
+    card-done-settle 4.2s ease-in-out 0.58s infinite;
+  animation-delay:
+    calc(var(--i) * 55ms),
+    calc(0.58s + var(--i) * 55ms);
 }
 
 .station-node {
@@ -669,6 +704,10 @@ body {
   background: var(--sand);
   box-shadow: 0 6px 0 color-mix(in srgb, var(--sand) 65%, var(--canopy));
   color: var(--locked-face);
+}
+
+.station.locked .station-node .fa-lock {
+  animation: lock-sway 2.6s ease-in-out infinite;
 }
 
 .station.current .station-node {
@@ -1128,6 +1167,54 @@ body {
   to { opacity: 1; transform: none; }
 }
 
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--card-from-x, 0), 0.85rem, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.28rem); }
+}
+
+@keyframes card-locked-float {
+  0%, 100% { transform: translateY(0); opacity: 0.78; }
+  50% { transform: translateY(-0.16rem); opacity: 0.88; }
+}
+
+@keyframes card-current-glow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow:
+      0 18px 36px rgba(15, 107, 56, 0.14),
+      0 0 0 1px color-mix(in srgb, var(--leaf) 18%, transparent);
+  }
+  50% {
+    transform: translateY(-0.32rem) scale(1.015);
+    box-shadow:
+      0 22px 40px rgba(15, 107, 56, 0.2),
+      0 0 0 2px color-mix(in srgb, var(--leaf) 28%, transparent),
+      0 0 24px rgba(31, 143, 78, 0.18);
+  }
+}
+
+@keyframes card-done-settle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.12rem); }
+}
+
+@keyframes lock-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-8deg); }
+  60% { transform: rotate(7deg); }
+}
+
 @keyframes meter-in {
   from { opacity: 0; transform: scale(0.86); }
   to { opacity: 1; transform: none; }
@@ -1235,8 +1322,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .station,
   .chapter,
+  .station-card,
+  .station-card-locked,
+  .station.current .station-card,
+  .station.done .station-card,
   .station.current .station-node,
   .station.current .station-dot,
+  .station.locked .station-node .fa-lock,
   .stat-xp.pop,
   .stat-float,
   .burst-core,
@@ -1255,6 +1347,7 @@ body {
     animation: none !important;
   }
 }
+
 
 @media (max-width: 720px) {
   .page-journey {
