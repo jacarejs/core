@@ -16,6 +16,7 @@ const error = pulse('')
 const status = pulse('Ready')
 const layout = pulse('split')
 const shareNote = pulse('')
+const shareNeedsConfirm = pulse(false)
 const activeExample = pulse('blank')
 const meta = derive(() => {
   const text = source()
@@ -145,6 +146,7 @@ function onEditorKeydown(event) {
 
 function runNow() {
   if (!host) return
+  shareNeedsConfirm.set(false)
   try {
     disposePreview?.()
     disposePreview = null
@@ -161,6 +163,7 @@ function runNow() {
 }
 
 function scheduleRun() {
+  if (shareNeedsConfirm()) return
   clearTimeout(timer)
   status.set('Compiling…')
   timer = setTimeout(runNow, 220)
@@ -230,7 +233,9 @@ export const lifecycle = createLifecycle({
           source.set(shared)
         }
         activeExample.set('custom')
-        shareNote.set('Loaded from share link')
+        shareNeedsConfirm.set(true)
+        status.set('Review share')
+        shareNote.set('Shared link loaded — review the code, then press Run')
       })
 
       tracker = effect(() => {
@@ -278,7 +283,9 @@ export <view>
         <button type="button" class="btn btn-ghost" on-click=${toggleLayout}>${layoutLabel}</button>
         <button type="button" class="btn btn-ghost" on-click=${resetSource}>Reset</button>
         <button type="button" class="btn btn-ghost" on-click=${() => void copyShareLink()}>Copy link</button>
-        <button type="button" class="btn btn-run" on-click=${runNow}>Run</button>
+        <button type="button" class="btn btn-run" on-click=${runNow}>
+          ${() => (shareNeedsConfirm() ? 'Run shared code' : 'Run')}
+        </button>
       </div>
     </header>
 
