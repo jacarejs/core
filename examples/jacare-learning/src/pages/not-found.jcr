@@ -1,0 +1,10 @@
+import { t } from '../i18n.js'
+import { appHref } from '../app-base.js'
+
+export <view>
+  <section class="page">
+    <h1 class="title">${t('notFound')}</h1>
+    <p class="lead">${t('notFoundLead')}</p>
+    <a class="btn btn-primary" jacare-go="/" href=${appHref('/')}>${t('backHome')}</a>
+  </section>
+</view>

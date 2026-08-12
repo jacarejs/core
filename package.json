@@ -27,6 +27,8 @@
     "bmi:build": "yarn workspace jacare-bmi build",
     "lab:dev": "yarn workspace jacare-lab dev",
     "lab:build": "yarn workspace jacare-lab build",
+    "learning:dev": "yarn workspace jacare-learning dev",
+    "learning:build": "yarn workspace jacare-learning build",
     "studio:dev": "yarn workspace jacare-studio dev",
     "studio:build": "yarn workspace jacare-studio build",
     "island:dev": "yarn workspace jacare-island dev",

@@ -1,0 +1,158 @@
+import { curriculumStats } from '../curriculum/index.js'
+import { pathChapters, pathProgress } from '../path.js'
+import { learning } from '../bags/progress.js'
+import { t, tx } from '../i18n.js'
+import { appHref } from '../app-base.js'
+
+const stats = curriculumStats()
+
+function chapters() {
+  return pathChapters()
+}
+
+function progress() {
+  return pathProgress()
+}
+
+export <view>
+  <section class="page page-journey">
+    <header class="hero hero-journey">
+      <div class="hero-copy">
+        <p class="kicker">${t('home')}</p>
+        <h1 class="title">${t('brand')}</h1>
+        <p class="lead">${t('tagline')}</p>
+        <p class="coverage">${() =>
+          t('coverage', {
+            units: stats.units,
+            lessons: stats.lessons,
+            questions: stats.questions,
+            xp: stats.xp,
+          })}</p>
+      </div>
+      <div class="journey-meter" aria-hidden="true">
+        <div
+          class="meter-ring"
+          :style=${() => `--pct: ${progress().pct}`}
+        >
+          <span class="meter-pct">${() => `${progress().pct}%`}</span>
+        </div>
+        <p class="meter-label">${() =>
+          t('journeyProgress', {
+            done: progress().done,
+            total: progress().total,
+          })}</p>
+      </div>
+    </header>
+
+    <h2 class="journey-heading">${t('pathTitle')}</h2>
+
+    <div class="journey">
+      <div class="journey-river" aria-hidden="true"></div>
+
+      #for chapters() as chapter (chapter.id)
+        <section
+          class="chapter"
+          class-active=${chapter.active}
+          class-complete=${chapter.complete}
+          class-locked=${chapter.locked}
+          :style=${() => `--chapter-i: ${chapter.chapterIndex}`}
+        >
+          <header class="chapter-head">
+            <div class="chapter-badge">
+              <span class="chapter-num">${() => String(chapter.chapterIndex + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="chapter-meta">
+              <p class="chapter-kicker">${() => t('chapterOf', { n: chapter.chapterIndex + 1 })}</p>
+              <h3 class="chapter-title">${() => tx(chapter.unit.title)}</h3>
+              <p class="chapter-blurb">${() => tx(chapter.unit.blurb)}</p>
+            </div>
+            <div class="chapter-progress" :aria-label=${() => t('progress', { done: chapter.done, total: chapter.total })}>
+              <span class="chapter-progress-text">${() => `${chapter.done}/${chapter.total}`}</span>
+              <span class="chapter-bar"><span class="chapter-bar-fill" :style=${() => `width:${chapter.pct}%`}></span></span>
+            </div>
+          </header>
+
+          <ol class="stations">
+            #for chapter.nodes as node (node.id)
+              <li
+                class="station"
+                class-lane-left=${node.lane === 'left'}
+                class-lane-right=${node.lane === 'right'}
+                class-current=${node.current}
+                class-done=${node.done}
+                class-locked=${node.locked}
+                :style=${() => `--i: ${node.index}`}
+              >
+                <div class="station-rail" aria-hidden="true">
+                  <span class="station-dot"></span>
+                </div>
+
+                #if node.unlocked
+                  <a
+                    class="station-card"
+                    jacare-go=${node.href}
+                    href=${appHref(node.href)}
+                  >
+                    <span class="station-node">
+                      <i
+                        class="fa-solid"
+                        class-fa-check=${node.icon === 'check'}
+                        class-fa-play=${node.icon === 'play'}
+                        class-fa-lock=${node.icon === 'lock'}
+                        class-fa-trophy=${node.icon === 'trophy'}
+                        class-fa-flag=${node.icon === 'flag'}
+                        class-fa-bolt=${node.icon === 'bolt'}
+                        class-fa-share-nodes=${node.icon === 'share-nodes'}
+                        class-fa-code=${node.icon === 'code'}
+                        class-fa-code-branch=${node.icon === 'code-branch'}
+                        class-fa-cubes=${node.icon === 'cubes'}
+                        class-fa-route=${node.icon === 'route'}
+                        class-fa-list-check=${node.icon === 'list-check'}
+                        class-fa-rocket=${node.icon === 'rocket'}
+                        class-fa-circle=${node.icon === 'circle'}
+                        aria-hidden="true"
+                      ></i>
+                    </span>
+                    <span class="station-body">
+                      #if node.current
+                        <span class="station-cta">${t('continueCta')}</span>
+                      #end
+                      #if node.done
+                        <span class="station-status">${t('done')}</span>
+                      #end
+                      <span class="station-title">${() => tx(node.lesson.title)}</span>
+                      <span class="station-xp">
+                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        ${node.xp} XP
+                      </span>
+                    </span>
+                  </a>
+                #else
+                  <div class="station-card station-card-locked" :aria-label=${t('locked')}>
+                    <span class="station-node">
+                      <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    </span>
+                    <span class="station-body">
+                      <span class="station-status">${t('locked')}</span>
+                      <span class="station-title">${() => tx(node.lesson.title)}</span>
+                      <span class="station-xp">
+                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        ${node.xp} XP
+                      </span>
+                    </span>
+                  </div>
+                #end
+              </li>
+            #end
+          </ol>
+        </section>
+      #end
+    </div>
+
+    <p class="foot">
+      <button type="button" class="linkish" on-click=${() => learning.resetProgress()}>
+        ${t('reset')}
+      </button>
+    </p>
+  </section>
+</view>

@@ -1,0 +1,111 @@
+import { learning } from './bags/progress.js'
+import { t } from './i18n.js'
+import { LOCALE_OPTIONS } from './i18n.js'
+import { appHref, assetUrl } from './app-base.js'
+
+export <view>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" jacare-go="/" href=${appHref('/')}>
+        <span class="brand-mark-wrap">
+          <img class="brand-mark" :src=${assetUrl('jacare-logo.png')} width="40" height="42" alt="" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">${t('brand')}</span>
+          <span class="brand-tag">${t('home')}</span>
+        </span>
+      </a>
+
+      <div class="topbar-end">
+        <div class="stat-rail" role="group" :aria-label=${t('stats')}>
+          <div class="stat stat-xp" class-pop=${() => learning.xpPulse() && learning.xpGain() > 0}>
+            <span class="stat-ico" aria-hidden="true">
+              <i class="fa-solid fa-bolt"></i>
+            </span>
+            <span class="stat-copy">
+              <span class="stat-label">${t('xp')}</span>
+              <span class="stat-value">${@learning/xp}</span>
+            </span>
+            #if learning.xpPulse() && learning.xpGain() > 0
+              <span class="stat-float">${() => t('xpPlus', { n: learning.xpGain() })}</span>
+            #end
+          </div>
+
+          <div class="stat stat-streak">
+            <span class="stat-ico" aria-hidden="true">
+              <i class="fa-solid fa-fire"></i>
+            </span>
+            <span class="stat-copy">
+              <span class="stat-label">${t('streak')}</span>
+              <span class="stat-value">${@learning/streak}</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="locale" role="group" :aria-label=${t('locale')}>
+          #for LOCALE_OPTIONS as opt (opt.id)
+            <button
+              type="button"
+              class="locale-btn"
+              class-on=${() => learning.locale() === opt.id}
+              on-click=${() => learning.setLocale(opt.id)}
+            >${opt.label}</button>
+          #end
+        </div>
+      </div>
+    </header>
+
+    #if learning.xpPulse() && learning.xpGain() > 0
+      <div class="burst fireworks" aria-hidden="true">
+        <div class="fw-flash"></div>
+        <div class="fw-ring r1"></div>
+        <div class="fw-ring r2"></div>
+        <div class="fw-ring r3"></div>
+        <span class="burst-core">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          ${() => t('xpPlus', { n: learning.xpGain() })}
+        </span>
+        <i class="burst-p p1"></i>
+        <i class="burst-p p2"></i>
+        <i class="burst-p p3"></i>
+        <i class="burst-p p4"></i>
+        <i class="burst-p p5"></i>
+        <i class="burst-p p6"></i>
+        <i class="burst-p p7"></i>
+        <i class="burst-p p8"></i>
+        <i class="burst-p p9"></i>
+        <i class="burst-p p10"></i>
+        <i class="burst-p p11"></i>
+        <i class="burst-p p12"></i>
+        <i class="burst-p p13"></i>
+        <i class="burst-p p14"></i>
+        <i class="burst-p p15"></i>
+        <i class="burst-p p16"></i>
+        <i class="burst-p p17"></i>
+        <i class="burst-p p18"></i>
+        <i class="burst-p p19"></i>
+        <i class="burst-p p20"></i>
+        <i class="burst-p p21"></i>
+        <i class="burst-p p22"></i>
+        <i class="burst-p p23"></i>
+        <i class="burst-p p24"></i>
+        <i class="fw-spark s1"></i>
+        <i class="fw-spark s2"></i>
+        <i class="fw-spark s3"></i>
+        <i class="fw-spark s4"></i>
+        <i class="fw-spark s5"></i>
+        <i class="fw-spark s6"></i>
+        <i class="fw-spark s7"></i>
+        <i class="fw-spark s8"></i>
+        <i class="fw-streak t1"></i>
+        <i class="fw-streak t2"></i>
+        <i class="fw-streak t3"></i>
+        <i class="fw-streak t4"></i>
+        <i class="fw-streak t5"></i>
+        <i class="fw-streak t6"></i>
+      </div>
+    #end
+
+    <main class="stage" jacare-frame></main>
+  </div>
+</view>

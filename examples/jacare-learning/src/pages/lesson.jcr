@@ -1,0 +1,212 @@
+import { pulse, ripple, effect, getRouteParam } from '@jacare/core'
+import { getLesson, nextLessonId } from '../curriculum/index.js'
+import { learning } from '../bags/progress.js'
+import { t, tx } from '../i18n.js'
+import { appHref } from '../app-base.js'
+
+const lessonId = getRouteParam('lessonId')
+const step = pulse(0)
+const selected = pulse(null)
+const feedback = pulse('')
+const finished = pulse(false)
+
+effect(() => {
+  lessonId()
+  ripple(() => {
+    step.set(0)
+    selected.set(null)
+    feedback.set('')
+    finished.set(false)
+  })
+})
+
+function lesson() {
+  return getLesson(lessonId())
+}
+
+function questions() {
+  return lesson()?.questions ?? []
+}
+
+function current() {
+  return questions()[step()] ?? null
+}
+
+function choices() {
+  return current()?.choices ?? []
+}
+
+function total() {
+  return questions().length
+}
+
+function pick(id) {
+  ripple(() => {
+    selected.set(id)
+    feedback.set('')
+  })
+}
+
+function check() {
+  const q = current()
+  if (!q) return
+  if (!selected()) {
+    feedback.set('pick')
+    return
+  }
+  if (selected() === q.answer) {
+    feedback.set('ok')
+  } else {
+    feedback.set('bad')
+  }
+}
+
+function choiceState(id) {
+  const fb = feedback()
+  if (fb !== 'ok' && fb !== 'bad') return ''
+  const q = current()
+  if (!q) return ''
+  if (fb === 'ok' && id === q.answer) return 'ok'
+  if (fb === 'bad' && id === selected()) return 'bad'
+  if (fb === 'bad' && id === q.answer) return 'hint'
+  return ''
+}
+
+function advance() {
+  const q = current()
+  if (!q || selected() !== q.answer) return
+  if (step() + 1 >= total()) {
+    ripple(() => {
+      finished.set(true)
+      learning.completeLesson(lessonId())
+    })
+    return
+  }
+  ripple(() => {
+    step.update((n) => n + 1)
+    selected.set(null)
+    feedback.set('')
+  })
+}
+
+function nextHref() {
+  const next = nextLessonId(lessonId())
+  if (!next || !learning.isUnlocked(next)) {
+    const u = lesson()?.unitId
+    return u ? appHref(`/unit/${u}`) : appHref('/')
+  }
+  return appHref(`/lesson/${next}`)
+}
+
+function nextGo() {
+  const next = nextLessonId(lessonId())
+  if (!next || !learning.isUnlocked(next)) {
+    const u = lesson()?.unitId
+    return u ? `/unit/${u}` : '/'
+  }
+  return `/lesson/${next}`
+}
+
+export <view>
+  <section class="page">
+    #if lesson()
+      <header class="hero hero-compact">
+        <a
+          class="back"
+          jacare-go=${() => `/unit/${lesson()?.unitId}`}
+          :href=${() => appHref(`/unit/${lesson()?.unitId}`)}
+        >← ${t('backUnit')}</a>
+        <p class="kicker">${t('lesson')} · Lab ${() => lesson()?.lab ?? ''}</p>
+        <h1 class="title">${() => tx(lesson().title)}</h1>
+        <p class="tip"><strong>${t('tip')}:</strong> ${() => tx(lesson().tip)}</p>
+      </header>
+
+      <pre class="code" :aria-label=${t('codeSample')}>${() => lesson()?.code ?? ''}</pre>
+
+      #if !finished()
+        <div
+          class="quiz"
+          class-flash-ok=${() => feedback() === 'ok'}
+          class-flash-bad=${() => feedback() === 'bad'}
+        >
+          #if feedback() === 'ok'
+            <div class="answer-burst answer-burst-ok" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          #end
+          #if feedback() === 'bad'
+            <div class="answer-burst answer-burst-bad" aria-hidden="true">
+              <i class="fa-solid fa-xmark"></i>
+            </div>
+          #end
+
+          <p class="q-meta">${() => t('qOf', { n: step() + 1, total: total() })}</p>
+          <h2 class="q-prompt">${() => tx(current()?.prompt)}</h2>
+          <ul class="choices">
+            #for choices() as choice (choice.id)
+              <li>
+                <button
+                  type="button"
+                  class="choice"
+                  class-on=${() => selected() === choice.id}
+                  class-ok=${() => choiceState(choice.id) === 'ok'}
+                  class-bad=${() => choiceState(choice.id) === 'bad'}
+                  class-hint=${() => choiceState(choice.id) === 'hint'}
+                  on-click=${() => pick(choice.id)}
+                >${() => tx(choice.label)}</button>
+              </li>
+            #end
+          </ul>
+
+          #if feedback() === 'pick'
+            <p class="msg">${t('pick')}</p>
+          #end
+          #if feedback() === 'ok'
+            <p class="msg msg-ok">${t('correct')}</p>
+          #end
+          #if feedback() === 'bad'
+            <p class="msg msg-bad">${t('wrong')}</p>
+          #end
+
+          <div class="quiz-actions">
+            #if feedback() !== 'ok'
+              <button type="button" class="btn btn-primary" on-click=${check}>
+                ${t('check')}
+              </button>
+            #end
+            #if feedback() === 'ok' && step() + 1 < total()
+              <button type="button" class="btn btn-primary" on-click=${advance}>
+                ${t('nextQ')}
+              </button>
+            #end
+            #if feedback() === 'ok' && step() + 1 >= total()
+              <button type="button" class="btn btn-primary" on-click=${advance}>
+                ${t('finish')}
+              </button>
+            #end
+          </div>
+        </div>
+      #end
+
+      #if finished()
+        <div class="done-panel">
+          <p class="done-xp">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            ${() => t('xpPlus', { n: lesson()?.xp ?? 0 })}
+          </p>
+          <p class="msg msg-ok">${t('correct')}</p>
+          <a class="btn btn-primary" jacare-go=${nextGo} :href=${nextHref}>
+            ${t('nextLesson')}
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="btn" jacare-go="/" href=${appHref('/')}>${t('backHome')}</a>
+        </div>
+      #end
+    #end
+
+    #if !lesson()
+      <p class="lead">${t('notFound')}</p>
+      <a class="btn" jacare-go="/" href=${appHref('/')}>${t('backHome')}</a>
+    #end
+  </section>
+</view>
