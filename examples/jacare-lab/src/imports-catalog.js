@@ -423,8 +423,17 @@ export const IMPORT_CATALOG = [
     groupId: "ssr",
     name: "escapeHtml",
     importLine: "import { escapeHtml } from '@jacare/core'",
-    example: "import { escapeHtml } from '@jacare/core'\n\nescapeHtml('<script>')  // → '&lt;script&gt;'",
+    example: "import { escapeHtml } from '@jacare/core'\n\nescapeHtml(`\"Jacaré's\"`)  // → '&quot;Jacaré&#39;s&quot;'",
     path: "/ssr",
+  },
+  {
+    id: "safeUrl",
+    pkg: "@jacare/core",
+    groupId: "ssr",
+    name: "safeUrl",
+    importLine: "import { safeUrl } from '@jacare/core'",
+    example: "import { safeUrl } from '@jacare/core'\n\n<a :href=${safeUrl(profileUrl)}>Profile</a>",
+    path: "/bindings",
   },
   {
     id: "mount",

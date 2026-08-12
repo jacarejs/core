@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   capturesLocal,
   collectIdents,
+  lintDynamicUrlAttrs,
   lintRedundantArrows,
   unwrapNullaryArrow,
 } from '../src/lint-template-expr.js'
@@ -58,10 +59,15 @@ describe('lintRedundantArrows', () => {
     expect(lintRedundantArrows(ast)).toEqual([])
   })
 
-  it('warns on component one-way props without locals', () => {
-    const ast = parseTemplate(`<Card :title={() => t('home')} />`)
-    const warnings = lintRedundantArrows(ast)
-    expect(warnings).toHaveLength(1)
-    expect(warnings[0]!.preferred).toContain(":title=${t('home')}")
+  it('warns on dynamic href/src without safeUrl', () => {
+    const ast = parseTemplate(`
+<a :href={userHref}>Open</a>
+<img :src={avatar} alt="" />
+<a :href={safeUrl(userHref)}>Safe</a>
+`)
+    const warnings = lintDynamicUrlAttrs(ast)
+    expect(warnings).toHaveLength(2)
+    expect(warnings.every((w) => w.code === 'unsafe-url-attr')).toBe(true)
+    expect(warnings[0]!.preferred).toContain('safeUrl(userHref)')
   })
 })

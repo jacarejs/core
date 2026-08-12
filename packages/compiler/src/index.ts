@@ -73,6 +73,8 @@ export { inspectTemplateBindings } from './ir/inspect.js'
 export { lowerMountAst, lowerMountForest } from './ir/mount-plan.js'
 export {
   lintRedundantArrows,
+  lintDynamicUrlAttrs,
+  lintTemplateStyle,
   unwrapNullaryArrow,
   capturesLocal,
   collectIdents,

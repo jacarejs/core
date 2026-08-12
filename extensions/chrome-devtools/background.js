@@ -11,6 +11,20 @@ chrome.runtime.onConnect.addListener((port) => {
   })
 })
 
+function isTrustedPanelSender(sender) {
+  if (!sender || sender.id !== chrome.runtime.id) return false
+  // Content scripts have sender.tab — they must not drive inject / page RPC.
+  if (sender.tab != null) return false
+  const url = sender.url || ''
+  return url.startsWith(`chrome-extension://${chrome.runtime.id}/`)
+}
+
+function normalizeTabId(value) {
+  const tabId = typeof value === 'number' ? value : Number(value)
+  if (!Number.isInteger(tabId) || tabId < 0) return null
+  return tabId
+}
+
 async function ensureContentScript(tabId) {
   if (portsByTab.has(tabId)) return { ok: true }
   try {
@@ -33,15 +47,26 @@ async function ensureContentScript(tabId) {
   }
 }
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (!isTrustedPanelSender(sender)) return false
+
   if (message?.type === 'jacare-ensure-page') {
-    const tabId = message.tabId
+    const tabId = normalizeTabId(message.tabId)
+    if (tabId == null) {
+      sendResponse({ ok: false, error: 'Invalid tabId.' })
+      return true
+    }
     void ensureContentScript(tabId).then(sendResponse)
     return true
   }
 
   if (message?.type !== 'jacare-panel-to-page') return false
-  const { tabId, message: pageMessage } = message
+  const tabId = normalizeTabId(message.tabId)
+  const pageMessage = message.message
+  if (tabId == null) {
+    sendResponse({ ok: false, error: 'Invalid tabId.' })
+    return true
+  }
 
   void (async () => {
     let port = portsByTab.get(tabId)

@@ -206,7 +206,11 @@ export default {
     },
     escapeHtml: {
       usage: "Escapa texto antes de inyectarlo en el HTML de SSR.",
-      about: "Escapa &, <, > y \\\" para una interpolación segura de texto HTML y atributos. El compilador inserta escapeHtml en el codegen de SSR; llámalo tú mismo solo si construyes strings HTML manualmente.",
+      about: "Escapa &, <, >, \\\" y ' (&#39;) para una interpolación segura de texto HTML y atributos con comillas dobles. El compilador inserta escapeHtml en el codegen de SSR; llámalo tú mismo solo si construyes strings HTML manualmente.",
+    },
+    safeUrl: {
+      usage: "Sanitiza href/src/action antes del bind.",
+      about: "Bloquea javascript:, vbscript: y data: que no sea imagen. Paths relativos, http(s), mailto, tel y data:image/* pasan. Usa :href=${safeUrl(userInput)} — los attrs de URL dinámicos no se sanitizan por defecto. jacare check avisa cuando falta safeUrl.",
     },
     mount: {
       usage: "Cliente: crea DOM + bind. Devuelve dispose.",

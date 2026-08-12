@@ -5,7 +5,7 @@ import {
   collectComponents,
   formatContractIssue,
   inspectTemplateBindings,
-  lintRedundantArrows,
+  lintTemplateStyle,
   JacareCompileError,
   formatCompileError,
   linkAddress,
@@ -143,7 +143,7 @@ function collectStyleWarnings(file: string, source: string): TemplateStyleWarnin
       filename: file,
       baseLine: mod.viewStartLine,
     })
-    return lintRedundantArrows(ast)
+    return lintTemplateStyle(ast)
   } catch {
     return []
   }

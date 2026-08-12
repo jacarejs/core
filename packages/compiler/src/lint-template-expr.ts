@@ -51,13 +51,15 @@ const JS_KEYWORDS = new Set([
 ])
 
 export type TemplateStyleWarning = {
-  code: 'redundant-arrow'
+  code: 'redundant-arrow' | 'unsafe-url-attr'
   message: string
   help: string
   found: string
   preferred: string
   sourceLine?: number
 }
+
+const URL_ATTR_NAMES = new Set(['href', 'src', 'action', 'formaction', 'poster', 'data', 'xlink:href'])
 
 /**
  * Style lint: prefer bare `${cart.count()}` over `${() => cart.count()}`
@@ -68,6 +70,17 @@ export function lintRedundantArrows(ast: TemplateAST): TemplateStyleWarning[] {
   const warnings: TemplateStyleWarning[] = []
   walk(ast.children, new Set(), warnings)
   return warnings
+}
+
+/** Soft warn: dynamic URL attrs are unsanitized — prefer `safeUrl(...)`. */
+export function lintDynamicUrlAttrs(ast: TemplateAST): TemplateStyleWarning[] {
+  const warnings: TemplateStyleWarning[] = []
+  walkUrlAttrs(ast.children, warnings)
+  return warnings
+}
+
+export function lintTemplateStyle(ast: TemplateAST): TemplateStyleWarning[] {
+  return [...lintRedundantArrows(ast), ...lintDynamicUrlAttrs(ast)]
 }
 
 function walk(
@@ -107,6 +120,62 @@ function walk(
       case 'debug':
         break
     }
+  }
+}
+
+function walkUrlAttrs(nodes: TemplateNode[], warnings: TemplateStyleWarning[]): void {
+  for (const node of nodes) {
+    switch (node.type) {
+      case 'element':
+        lintUrlAttrs(node.attrs, warnings, node.sourceLine)
+        walkUrlAttrs(node.children, warnings)
+        break
+      case 'component':
+        lintUrlAttrs(node.attrs, warnings)
+        walkUrlAttrs(node.children, warnings)
+        break
+      case 'if':
+        for (const branch of node.branches) walkUrlAttrs(branch.children, warnings)
+        walkUrlAttrs(node.elseChildren, warnings)
+        break
+      case 'case':
+        for (const branch of node.branches) walkUrlAttrs(branch.children, warnings)
+        walkUrlAttrs(node.elseChildren, warnings)
+        break
+      case 'each':
+        walkUrlAttrs(node.children, warnings)
+        break
+      case 'text':
+      case 'slot':
+      case 'debug':
+        break
+    }
+  }
+}
+
+function lintUrlAttrs(
+  attrs: TemplateAttr[],
+  warnings: TemplateStyleWarning[],
+  sourceLine?: number,
+): void {
+  for (const attr of attrs) {
+    if (attr.kind === 'static' || attr.kind === 'event' || attr.kind === 'class' || attr.kind === 'style') {
+      continue
+    }
+    const name = attr.name.toLowerCase()
+    if (!URL_ATTR_NAMES.has(name)) continue
+    const expr = attr.value.trim()
+    if (/\bsafeUrl\s*\(/.test(expr)) continue
+    const prefix = attr.kind === 'prop' || attr.kind === 'bind' ? `:${name}=` : `${name}=`
+    const warning: TemplateStyleWarning = {
+      code: 'unsafe-url-attr',
+      found: `${prefix}\${${expr}}`,
+      preferred: `${prefix}\${safeUrl(${expr})}`,
+      message: `dynamic ${name} is unsanitized — wrap with safeUrl() before binding user input`,
+      help: "import { safeUrl } from '@jacare/core' — blocks javascript: / vbscript: / non-image data:",
+    }
+    if (sourceLine != null) warning.sourceLine = sourceLine
+    warnings.push(warning)
   }
 }
 

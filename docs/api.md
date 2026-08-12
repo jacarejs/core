@@ -664,6 +664,18 @@ export <view>
 
 `bind-href` / `:href` on a signal → `bindAttribute`. Static `title="Hello"` on components → string prop.
 
+**URL attrs are unsafe by default.** `:href=${userInput}` / `:src=${…}` / `:action=${…}` write the string straight to the DOM — a `javascript:` value is XSS. Sanitize with `safeUrl` (or your own allowlist) before binding user-controlled data:
+
+```javascript
+import { safeUrl } from '@jacare/core'
+
+export <view>
+  <a :href=${safeUrl(profileUrl)}>Profile</a>
+</view>
+```
+
+`jacare check` soft-warns on dynamic `href` / `src` / `action` / `formaction` / `poster` when the expression is not already wrapped in `safeUrl(...)`.
+
 ---
 
 ## 5. DOM bindings
@@ -694,6 +706,7 @@ Runtime helpers imported only when the compiler needs them. **Complete catalog w
 | `bindText(node, signal)` | Reactive text from signal (dev; prod uses CPW when possible) |
 | `bindPropText(node, prop)` | Component prop (signal or string) |
 | `bindAttribute(el, name, signal)` | Reactive attribute |
+| `safeUrl(value)` | Sanitize `href` / `src` / `action` (blocks `javascript:` / bad `data:`) |
 | `bindModel(el, name, signal)` | Two-way `value` / `checked` |
 | `bindClass(el, className, signal)` | Toggle class |
 | `bindStyleVar(el, name, signal)` | Reactive CSS custom property (`--name`) |
@@ -3398,9 +3411,18 @@ resumeBindings(rootEl, state)
 ```javascript
 import { escapeHtml } from '@jacare/core'
 
-escapeHtml('<script>')  // → '&lt;script&gt;'
+escapeHtml(`"Jacaré's"`)  // → '&quot;Jacaré&#39;s&quot;'
 ```
 
+Escapes `& < > " '` for HTML text and double-quoted attributes.
+
+**`safeUrl`**
+
+```javascript
+import { safeUrl } from '@jacare/core'
+
+safeUrl(userHref)  // blocks javascript: / vbscript: / non-image data:
+```
 ---
 
 ### 20.8b `@jacare/core/island` — Island mount kit

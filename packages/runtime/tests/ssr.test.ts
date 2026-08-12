@@ -47,6 +47,7 @@ describe('SSR', () => {
 
   it('escapeHtml neutralizes markup', () => {
     expect(escapeHtml('<script>&')).toBe('&lt;script&gt;&amp;')
+    expect(escapeHtml(`"Jacaré's"`)).toBe('&quot;Jacaré&#39;s&quot;')
   })
 
   it('renderToStream yields top-level chunks', async () => {

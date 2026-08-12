@@ -504,7 +504,7 @@ Docs: [island.md](../../docs/island.md) · demo: [`examples/jacare-island`](../.
 `signal`, `pulse`, `computed`, `derive`, `effect`, `watch`, `untrack`, `batch`, `flushSync`, `enablePatience`, `disablePatience`, `isPatienceEnabled`, `runAsLane`, `runUntracked`, `isTracking`
 
 ### DOM
-`view`, `bindText`, `bindPropText`, `bindAttribute`, `bindProperty`, `bindClass`, `bindModel`, `branch`, `reconcileKeyedList`, `showIf`, `ensureScopedStyle`, `mountSlot`
+`view`, `bindText`, `bindPropText`, `bindAttribute`, `bindProperty`, `bindClass`, `bindModel`, `safeUrl`, `branch`, `reconcileKeyedList`, `showIf`, `ensureScopedStyle`, `mountSlot`
 
 ### Nav
 `createNav`, `lazy`, `screen`, `adaptScreen`, `createRoute`, `getRouteParam`, `routeHref`, `routeParam`, `routeSearch`, `screenProps` · type `NavGoOptions`
@@ -519,7 +519,7 @@ Docs: [island.md](../../docs/island.md) · demo: [`examples/jacare-island`](../.
 `registerScope`, `clearScope`, `getScopeSnapshot`, `subscribeScope`, `startScopePulse`
 
 ### SSR
-`renderToString`, `renderToStream`, `resumeBindings`, `escapeHtml`
+`renderToString`, `renderToStream`, `resumeBindings`, `escapeHtml`, `safeUrl`
 
 ### Island
 `mountIsland` — import from `@jacare/core/island`

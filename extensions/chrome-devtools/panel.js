@@ -73,7 +73,40 @@ function sendToPage(message) {
   })
 }
 
+function inspectedOrigin() {
+  return new Promise((resolve) => {
+    chrome.devtools.inspectedWindow.eval('location.origin', (result, exceptionInfo) => {
+      if (exceptionInfo?.isException || typeof result !== 'string') resolve(null)
+      else resolve(result)
+    })
+  })
+}
+
+async function ensureHostPermission() {
+  const origin = await inspectedOrigin()
+  if (!origin) return { ok: true }
+  try {
+    const url = new URL(origin)
+    if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return { ok: true }
+    const pattern = `${url.protocol}//${url.host}/*`
+    const has = await chrome.permissions.contains({ origins: [pattern] })
+    if (has) return { ok: true }
+    const granted = await chrome.permissions.request({ origins: [pattern] })
+    if (!granted) {
+      return {
+        ok: false,
+        error: `Host permission required for ${url.host}. Allow access when prompted, then Refresh.`,
+      }
+    }
+    return { ok: true }
+  } catch (error) {
+    return { ok: false, error: error?.message || String(error) }
+  }
+}
+
 async function ensurePageBridge() {
+  const host = await ensureHostPermission()
+  if (!host.ok) return host
   return chrome.runtime.sendMessage({
     type: 'jacare-ensure-page',
     tabId: chrome.devtools.inspectedWindow.tabId,
@@ -667,6 +700,7 @@ function escapeHtml(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 function highlightChangedLines(previous, next) {
