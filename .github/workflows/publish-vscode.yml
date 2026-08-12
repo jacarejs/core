@@ -53,12 +53,6 @@ jobs:
         run: yarn build
         working-directory: packages/vscode-jacare
 
-      - name: Publish to Visual Studio Marketplace
-        run: npx @vscode/vsce publish --no-yarn
-        working-directory: packages/vscode-jacare
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-
       - name: Commit version and tag release
         run: |
           git config user.name "github-actions[bot]"
@@ -69,3 +63,9 @@ jobs:
           git tag "vscode-v${{ steps.version.outputs.version }}"
           git push
           git push origin "vscode-v${{ steps.version.outputs.version }}"
+
+      - name: Publish to Visual Studio Marketplace
+        run: npx @vscode/vsce publish --no-yarn
+        working-directory: packages/vscode-jacare
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}

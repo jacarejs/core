@@ -19,7 +19,7 @@ on:
         default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: publish-chrome-devtools
@@ -33,19 +33,58 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Pack extension ZIP
+      - name: Bump extension version
+        if: ${{ inputs.publish && !inputs.dry_run }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs')
+          const path = 'extensions/chrome-devtools/manifest.json'
+          const pkgPath = 'extensions/chrome-devtools/package.json'
+          const manifest = JSON.parse(fs.readFileSync(path, 'utf8'))
+          const parts = String(manifest.version).split('.').map(Number)
+          parts[parts.length - 1] = (parts[parts.length - 1] || 0) + 1
+          manifest.version = parts.join('.')
+          fs.writeFileSync(path, JSON.stringify(manifest, null, 2) + '\n')
+          if (fs.existsSync(pkgPath)) {
+            const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
+            pkg.version = manifest.version
+            fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n')
+          }
+          console.log(manifest.version)
+          NODE
+
+      - name: Record version
         id: meta
+        run: |
+          VERSION=$(node -p "require('./extensions/chrome-devtools/manifest.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Chrome extension version v$VERSION"
+
+      - name: Pack extension ZIP
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq zip
           node scripts/pack-chrome-devtools.mjs
-          VERSION=$(node -p "require('./extensions/chrome-devtools/manifest.json').version")
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Commit version and tag
+        if: ${{ inputs.publish && !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extensions/chrome-devtools/manifest.json extensions/chrome-devtools/package.json
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "chore(chrome-devtools): release v${{ steps.meta.outputs.version }}"
+          git tag "chrome-devtools-v${{ steps.meta.outputs.version }}"
+          git push
+          git push origin "chrome-devtools-v${{ steps.meta.outputs.version }}"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
