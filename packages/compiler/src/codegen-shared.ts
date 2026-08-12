@@ -38,29 +38,228 @@ export function rewriteSignalsInExpr(
 }
 
 function rewriteBareSignals(code: string, sortedNames: string[]): string {
-  let out = code
-  for (const name of sortedNames) {
-    // `{ clicks, fruits }` → `{ clicks: clicks(), fruits: fruits() }`
-    const shorthand = new RegExp(`(?<=[{,]\\s*)${escapeRegExp(name)}(?=\\s*[,}])`, 'g')
-    out = out.replace(shorthand, `${name}: ${name}()`)
+  const nameSet = new Set(sortedNames)
+  const { scopes, frozen } = collectLexicalScopes(code)
+  let out = ''
+  let i = 0
 
-    // Bare reads → `name()`, but skip calls `name(` and object keys `name:`
-    // (ternary consequent `? name :` must still rewrite — colon alone is not enough to skip)
-    const bare = new RegExp(`(?<![.\\w$])${escapeRegExp(name)}(?![\\w$])`, 'g')
-    out = out.replace(bare, (match, offset, full) => {
-      const after = full.slice(offset + match.length)
-      if (/^\s*\(/.test(after)) return match
-      if (/^\s*:/.test(after)) {
-        const before = full.slice(0, offset)
-        if (/[{,]\s*$/.test(before)) return match
-      }
-      return `${name}()`
-    })
+  while (i < code.length) {
+    const ch = code[i]!
+    if (!/[A-Za-z_$]/.test(ch)) {
+      out += ch
+      i++
+      continue
+    }
+    let end = i + 1
+    while (end < code.length && /[\w$]/.test(code[end]!)) end++
+    const name = code.slice(i, end)
+    if (!nameSet.has(name) || isFrozenAt(frozen, i) || isShadowedAt(scopes, name, i)) {
+      out += name
+      i = end
+      continue
+    }
+
+    const after = code.slice(end)
+    const before = code.slice(0, i)
+
+    if (/\.\s*$/.test(before) || /^\s*\(/.test(after)) {
+      out += name
+      i = end
+      continue
+    }
+
+    if (/^\s*:/.test(after) && /[{,]\s*$/.test(before)) {
+      out += name
+      i = end
+      continue
+    }
+
+    if (/(?:^|[{,])\s*$/.test(before) && /^\s*[,}]/.test(after)) {
+      out += `${name}: ${name}()`
+      i = end
+      continue
+    }
+
+    out += `${name}()`
+    i = end
   }
+
   return out
 }
 
-/** Rewrite only code regions; leave quotes / templates / comments intact. */
+type LexicalScope = { start: number; end: number; params: Set<string> }
+type FrozenRange = { start: number; end: number }
+
+function collectLexicalScopes(code: string): { scopes: LexicalScope[]; frozen: FrozenRange[] } {
+  const scopes: LexicalScope[] = []
+  const frozen: FrozenRange[] = []
+  let i = 0
+  while (i < code.length) {
+    if (code.startsWith('function', i) && (i === 0 || !/[\w$]/.test(code[i - 1]!))) {
+      const afterFn = i + 8
+      if (code[afterFn] === undefined || /\s|[\w$(]/.test(code[afterFn]!)) {
+        const paren = code.indexOf('(', afterFn)
+        if (paren !== -1 && /^\s*(?:[A-Za-z_$][\w$]*)?\s*$/.test(code.slice(afterFn, paren))) {
+          const close = findMatchingParen(code, paren)
+          if (close !== -1) {
+            const params = parseParamList(code.slice(paren + 1, close))
+            frozen.push({ start: paren, end: close + 1 })
+            const bodyStart = skipWs(code, close + 1)
+            if (code[bodyStart] === '{') {
+              const bodyEnd = findMatchingBrace(code, bodyStart)
+              scopes.push({ start: bodyStart, end: bodyEnd, params })
+              i = bodyEnd
+              continue
+            }
+          }
+        }
+      }
+    }
+
+    const arrow = code.indexOf('=>', i)
+    if (arrow === -1) break
+    const params = readArrowParams(code, arrow)
+    if (params) {
+      frozen.push({ start: params.rangeStart, end: arrow })
+      const bodyStart = skipWs(code, arrow + 2)
+      if (code[bodyStart] === '{') {
+        const bodyEnd = findMatchingBrace(code, bodyStart)
+        scopes.push({ start: bodyStart, end: bodyEnd, params: params.names })
+        i = bodyEnd
+        continue
+      }
+      const bodyEnd = scanArrowExprEnd(code, bodyStart)
+      scopes.push({ start: bodyStart, end: bodyEnd, params: params.names })
+      i = bodyEnd
+      continue
+    }
+    i = arrow + 2
+  }
+  return { scopes, frozen }
+}
+
+function isShadowedAt(scopes: LexicalScope[], name: string, offset: number): boolean {
+  for (const scope of scopes) {
+    if (offset >= scope.start && offset < scope.end && scope.params.has(name)) return true
+  }
+  return false
+}
+
+function isFrozenAt(frozen: FrozenRange[], offset: number): boolean {
+  for (const range of frozen) {
+    if (offset >= range.start && offset < range.end) return true
+  }
+  return false
+}
+
+function readArrowParams(
+  code: string,
+  arrowAt: number,
+): { names: Set<string>; rangeStart: number } | null {
+  let i = arrowAt - 1
+  while (i >= 0 && /\s/.test(code[i]!)) i--
+  if (i < 0) return null
+  if (code[i] === ')') {
+    const open = findMatchingOpenParen(code, i)
+    if (open === -1) return null
+    return { names: parseParamList(code.slice(open + 1, i)), rangeStart: open }
+  }
+  const end = i + 1
+  while (i >= 0 && /[\w$]/.test(code[i]!)) i--
+  const name = code.slice(i + 1, end)
+  if (!/^[A-Za-z_$][\w$]*$/.test(name)) return null
+  const before = code.slice(0, i + 1)
+  if (/[\w$.]\s*$/.test(before)) return null
+  return { names: new Set([name]), rangeStart: i + 1 }
+}
+
+function parseParamList(raw: string): Set<string> {
+  const names = new Set<string>()
+  for (const part of raw.split(',')) {
+    const cleaned = part.trim().replace(/\s*=[\s\S]*$/, '').trim()
+    const ident = /^(?:\.\.\.)?([A-Za-z_$][\w$]*)/.exec(cleaned)
+    if (ident) names.add(ident[1]!)
+  }
+  return names
+}
+
+function findMatchingParen(code: string, openAt: number): number {
+  let depth = 0
+  for (let i = openAt; i < code.length; i++) {
+    const c = code[i]!
+    if (c === '(') depth++
+    else if (c === ')') {
+      depth--
+      if (depth === 0) return i
+    }
+  }
+  return -1
+}
+
+function findMatchingOpenParen(code: string, closeAt: number): number {
+  let depth = 0
+  for (let i = closeAt; i >= 0; i--) {
+    const c = code[i]!
+    if (c === ')') depth++
+    else if (c === '(') {
+      depth--
+      if (depth === 0) return i
+    }
+  }
+  return -1
+}
+
+function findMatchingBrace(code: string, openAt: number): number {
+  let depth = 0
+  for (let i = openAt; i < code.length; i++) {
+    const c = code[i]!
+    if (c === '{') depth++
+    else if (c === '}') {
+      depth--
+      if (depth === 0) return i + 1
+    }
+  }
+  return code.length
+}
+
+function scanArrowExprEnd(code: string, start: number): number {
+  let depthParen = 0
+  let depthBrace = 0
+  let depthBracket = 0
+  for (let i = start; i < code.length; i++) {
+    const c = code[i]!
+    if (c === '(') depthParen++
+    else if (c === ')') {
+      if (depthParen === 0) return i
+      depthParen--
+    } else if (c === '{') depthBrace++
+    else if (c === '}') {
+      if (depthBrace === 0) return i
+      depthBrace--
+    } else if (c === '[') depthBracket++
+    else if (c === ']') {
+      if (depthBracket === 0) return i
+      depthBracket--
+    } else if (
+      (c === ',' || c === ';' || c === ':' || c === '?' ) &&
+      depthParen === 0 &&
+      depthBrace === 0 &&
+      depthBracket === 0
+    ) {
+      // don't stop on `?` / `:` inside ternary at top level of arrow expr — actually
+      // ternary is part of the expression. Only stop on `,` that separates args, or `)`.
+      if (c === ',' || c === ';') return i
+    }
+  }
+  return code.length
+}
+
+function skipWs(code: string, i: number): number {
+  while (i < code.length && /\s/.test(code[i]!)) i++
+  return i
+}
+
+/** Rewrite only code regions; leave quotes / templates / comments / regex intact. */
 function mapOutsideStrings(source: string, map: (code: string) => string): string {
   let result = ''
   let i = 0
@@ -111,11 +310,59 @@ function mapOutsideStrings(source: string, map: (code: string) => string): strin
       continue
     }
 
+    if (c === '/' && isRegexLiteralStart(source, i)) {
+      flush(i)
+      const end = scanRegexLiteral(source, i)
+      result += source.slice(i, end)
+      i = end
+      codeStart = i
+      continue
+    }
+
     i++
   }
 
   flush(source.length)
   return result
+}
+
+function isRegexLiteralStart(source: string, i: number): boolean {
+  let j = i - 1
+  while (j >= 0 && /\s/.test(source[j]!)) j--
+  if (j < 0) return true
+  const prev = source[j]!
+  if (/[)}\].\w$]/.test(prev)) return false
+  return true
+}
+
+function scanRegexLiteral(source: string, start: number): number {
+  let i = start + 1
+  let inClass = false
+  while (i < source.length) {
+    const c = source[i]!
+    if (c === '\\') {
+      i += 2
+      continue
+    }
+    if (c === '[') {
+      inClass = true
+      i++
+      continue
+    }
+    if (c === ']' && inClass) {
+      inClass = false
+      i++
+      continue
+    }
+    if (c === '/' && !inClass) {
+      i++
+      while (i < source.length && /[gimsuy]/.test(source[i]!)) i++
+      return i
+    }
+    if (c === '\n') return i
+    i++
+  }
+  return source.length
 }
 
 function scanQuoted(source: string, start: number, quote: string): number {
@@ -320,9 +567,10 @@ export class CodegenContext {
   rewriteExprForEffect(expr: string): string {
     // Only rewrite known local signals. Imported names may be plain values
     // (snippet strings, helpers) — forcing `name()` would break those.
-    const { code, usesGetBag, usesGetRouteParam } = desugarMeshAddresses(expr)
+    const { code, usesGetBag, usesGetRouteParam, usesGetRouteSearch } = desugarMeshAddresses(expr)
     if (usesGetBag) this.useRuntime('getBag')
     if (usesGetRouteParam) this.useRuntime('getRouteParam')
+    if (usesGetRouteSearch) this.useRuntime('getRouteSearch')
     return rewriteSignalsInExpr(code, this.signals)
   }
 

@@ -19,11 +19,13 @@ function cellExpr(source: BindingSource): string | null {
 function noteMeshRuntime(ctx: CodegenContext, source: BindingSource): void {
   if (source.kind === 'mesh' && source.address) {
     if (source.bag === 'route') ctx.useRuntime('getRouteParam')
+    else if (source.bag === 'search') ctx.useRuntime('getRouteSearch')
     else ctx.useRuntime('getBag')
   }
   if (source.kind === 'expr') {
     if (source.code.includes('getBag(')) ctx.useRuntime('getBag')
     if (source.code.includes('getRouteParam(')) ctx.useRuntime('getRouteParam')
+    if (source.code.includes('getRouteSearch(')) ctx.useRuntime('getRouteSearch')
   }
 }
 
@@ -54,14 +56,19 @@ export function emitLeafOp(
       }
       return
 
-    case 'setClassName':
-      ctx.line(`${target}.className = String(${op.code})`)
+    case 'setClassName': {
+      const rewritten = ctx.rewriteExprForEffect(op.code)
+      ctx.pushCleanup(
+        `effect(() => { const _v = (${rewritten}); ${target}.className = String(typeof _v === 'function' ? _v() : _v) }).dispose`,
+      )
       return
+    }
 
     case 'event': {
-      const { code, usesGetBag, usesGetRouteParam } = desugarMeshAddresses(op.handler)
+      const { code, usesGetBag, usesGetRouteParam, usesGetRouteSearch } = desugarMeshAddresses(op.handler)
       if (usesGetBag) ctx.useRuntime('getBag')
       if (usesGetRouteParam) ctx.useRuntime('getRouteParam')
+      if (usesGetRouteSearch) ctx.useRuntime('getRouteSearch')
       const handler = ctx.nextId('handler')
       ctx.line(`const ${handler} = ${code}`)
       ctx.line(`${ctx.cleanupVar}.push((() => {`)

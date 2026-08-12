@@ -6,11 +6,13 @@ import type { BindingSource, LeafBindingOp, LoweredText } from './types.js'
 function noteMeshRuntime(ctx: CodegenContext, source: BindingSource): void {
   if (source.kind === 'mesh' && source.address) {
     if (source.bag === 'route') ctx.useRuntime('getRouteParam')
+    else if (source.bag === 'search') ctx.useRuntime('getRouteSearch')
     else ctx.useRuntime('getBag')
   }
   if (source.kind === 'expr') {
     if (source.code.includes('getBag(')) ctx.useRuntime('getBag')
     if (source.code.includes('getRouteParam(')) ctx.useRuntime('getRouteParam')
+    if (source.code.includes('getRouteSearch(')) ctx.useRuntime('getRouteSearch')
   }
 }
 
@@ -111,7 +113,8 @@ export function emitSSRElementOpen(
 
     if (op.op === 'setClassName') {
       ctx.useRuntime('escapeHtml')
-      dynamicChunks.push(`' class="' + escapeHtml(String(${op.code})) + '"'`)
+      const read = `(() => { const _v = (${ctx.rewriteExprForEffect(op.code)}); return typeof _v === 'function' ? _v() : _v })()`
+      dynamicChunks.push(`' class="' + escapeHtml(String(${read})) + '"'`)
       continue
     }
 

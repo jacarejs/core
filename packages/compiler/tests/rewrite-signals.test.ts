@@ -46,4 +46,18 @@ describe('rewriteSignalsInExpr', () => {
   it('still skips object keys followed by colon', () => {
     expect(rewriteSignalsInExpr('{ count: label }', signals)).toBe('{ count: label() }')
   })
+
+  it('does not rewrite arrow params that shadow signals (#74)', () => {
+    expect(rewriteSignalsInExpr('items.map(count => count + 1)', signals)).toBe(
+      'items.map(count => count + 1)',
+    )
+    expect(rewriteSignalsInExpr('items.map((count) => count + label)', signals)).toBe(
+      'items.map((count) => count + label())',
+    )
+  })
+
+  it('does not rewrite inside regex literals (#81)', () => {
+    expect(rewriteSignalsInExpr('/count/ + label', signals)).toBe('/count/ + label()')
+    expect(rewriteSignalsInExpr('count + /count/', signals)).toBe('count() + /count/')
+  })
 })

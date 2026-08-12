@@ -679,6 +679,31 @@ export <view>
     expect(cpw.code).not.toContain('getRouteParam("id").peek')
   })
 
+  it('binds @search/q via getRouteSearch (#N2-11)', () => {
+    const source = `export <view>
+  <p>\${@search/q}</p>
+</view>`
+    const client = compile(source, { mode: 'client', debug: false, cpw: false })
+    expect(client.code).toContain('getRouteSearch')
+    expect(client.code).toMatch(/bindText\([^,]+, getRouteSearch\("q"\)\)/)
+    expect(client.meshPorts ?? []).toEqual([])
+  })
+
+  it('makes class=${expr} reactive with signal rewrite (#75)', () => {
+    const source = `import { pulse } from '@jacare/core'
+const count = pulse(0)
+export <view>
+  <div class=\${count > 0 ? "on" : "off"}></div>
+</view>`
+    const client = compile(source, { mode: 'client', debug: false })
+    expect(client.code).toContain('effect(() =>')
+    expect(client.code).toMatch(/className = String/)
+    expect(client.code).toContain('count()')
+    const ssr = compile(source, { mode: 'server', debug: false })
+    expect(ssr.code).toContain('count()')
+    expect(ssr.code).toMatch(/class="/)
+  })
+
   it('desugars jacare-when to the same #if IR', () => {
     const withAttr = compile(
       `import { pulse } from '@jacare/core'
