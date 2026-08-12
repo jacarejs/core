@@ -1348,22 +1348,157 @@ body {
   }
 }
 
-
 @media (max-width: 720px) {
+  .page {
+    padding: 0.85rem 0.85rem 2.75rem;
+  }
+
   .page-journey {
-    width: min(100%, 100%);
+    width: 100%;
+  }
+
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand locale"
+      "stats stats";
+    align-items: center;
+    gap: 0.55rem 0.65rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .brand {
+    grid-area: brand;
+    gap: 0.55rem;
+  }
+
+  .brand-tag {
+    display: none;
+  }
+
+  .brand-mark-wrap {
+    width: 2.25rem;
+    padding: 0.15rem;
+  }
+
+  .brand-mark {
+    width: 1.85rem;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .topbar-end {
+    display: contents;
+    margin-left: 0;
+  }
+
+  .stat-rail {
+    grid-area: stats;
+    width: 100%;
+    justify-content: stretch;
+    gap: 0.35rem;
+    padding: 0.22rem;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 0;
+    gap: 0.4rem;
+    padding: 0.28rem 0.5rem 0.28rem 0.28rem;
+  }
+
+  .stat-label {
+    display: none;
+  }
+
+  .stat-ico {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .stat-xp .stat-ico {
+    box-shadow: 0 4px 0 var(--leaf-deep);
+  }
+
+  .stat-streak .stat-ico {
+    box-shadow: 0 4px 0 #c2410c;
+  }
+
+  .stat-value {
+    font-size: 1.05rem;
+  }
+
+  .locale {
+    grid-area: locale;
+    justify-self: end;
+  }
+
+  .locale-btn {
+    padding: 0.32rem 0.48rem;
+    font-size: 0.68rem;
   }
 
   .hero-journey {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem 0.75rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .title {
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+    margin-bottom: 0.3rem;
+  }
+
+  .lead {
+    font-size: 0.86rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .coverage {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    font-weight: 700;
   }
 
   .journey-meter {
-    justify-self: start;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .meter-ring {
+    width: 5.4rem;
+    height: 5.4rem;
+  }
+
+  .meter-pct {
+    font-size: 1.45rem;
+  }
+
+  .meter-label {
+    font-size: 0.64rem;
+    max-width: 5.4rem;
+  }
+
+  .journey-heading {
+    font-size: 1.15rem;
+    margin: 0.15rem 0 1rem;
   }
 
   .chapter-head {
+    top: 6.75rem;
     grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    padding: 0.75rem 0.8rem;
   }
 
   .chapter-progress {
@@ -1375,9 +1510,19 @@ body {
     width: 100%;
   }
 
+  .chapter-title {
+    font-size: 1.05rem;
+  }
+
+  .chapter-blurb {
+    font-size: 0.75rem;
+    -webkit-line-clamp: 2;
+  }
+
   .station {
     grid-template-columns: auto 1fr;
-    gap: 0.7rem;
+    gap: 0.65rem;
+    min-height: 0;
   }
 
   .station-rail {
@@ -1392,25 +1537,47 @@ body {
     max-width: none;
   }
 
+  .station-card {
+    padding: 0.65rem 0.7rem;
+    gap: 0.6rem;
+  }
+
+  .station-node {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.85rem;
+  }
+
+  .station-title {
+    font-size: 0.9rem;
+  }
+
   .journey-river {
-    left: calc(0.55rem + 0.35rem);
+    left: calc(0.55rem + 0.22rem);
     transform: none;
   }
 }
 
-@media (max-width: 640px) {
-  .topbar-end {
-    width: 100%;
-    margin-left: 0;
-    justify-content: space-between;
+@media (max-width: 420px) {
+  .brand-name {
+    font-size: 1.05rem;
   }
 
-  .stat-rail {
-    flex: 1;
+  .hero-journey {
+    padding: 0.75rem;
+    gap: 0.55rem;
   }
 
-  .stat {
-    flex: 1;
-    min-width: 0;
+  .meter-ring {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .meter-pct {
+    font-size: 1.25rem;
+  }
+
+  .coverage {
+    line-height: 1.45;
   }
 }
