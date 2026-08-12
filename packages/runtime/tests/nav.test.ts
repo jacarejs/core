@@ -682,6 +682,38 @@ describe('createNav', () => {
     expect(target.textContent).toContain('Failed to load screen')
     expect(target.textContent).toContain('process is not defined')
   })
+
+  it('#80 ignores stale lazy reject after a newer navigation', async () => {
+    let rejectSlow!: (error: unknown) => void
+    const slow = new Promise<never>((_resolve, reject) => {
+      rejectSlow = reject
+    })
+
+    const nav = createNav({
+      screens: {
+        '/slow': lazy(() => slow),
+        '/ok': (target: HTMLElement) => {
+          target.textContent = 'ok'
+          return () => {}
+        },
+      },
+    })
+
+    const target = document.createElement('div')
+    nav.attach(target)
+
+    void nav.go('/slow')
+    await flush()
+    await nav.go('/ok')
+    await flush()
+    expect(target.textContent).toBe('ok')
+
+    rejectSlow(new Error('late failure'))
+    await flush()
+    await flush()
+
+    expect(target.textContent).toBe('ok')
+  })
 })
 
 async function flush(): Promise<void> {

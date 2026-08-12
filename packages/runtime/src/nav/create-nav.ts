@@ -274,6 +274,7 @@ export function createNav(options: NavOptions): Nav {
             applyPendingFocus(host)
           })
           .catch((error) => {
+            if (runId !== active) return
             console.error(error)
             host.textContent = screenLoadErrorMessage(error)
           })
@@ -290,6 +291,7 @@ export function createNav(options: NavOptions): Nav {
           applyPendingFocus(host)
         })
         .catch((error) => {
+          if (runId !== active) return
           console.error(error)
           host.textContent = screenLoadErrorMessage(error)
         })
