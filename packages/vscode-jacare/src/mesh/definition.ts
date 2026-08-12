@@ -9,7 +9,7 @@ export function createMeshDefinitionProvider(
     provideDefinition(document, position) {
       const offset = document.offsetAt(position)
       const hit = addressAtOffset(document.getText(), offset)
-      if (!hit || hit.isRoute) return null
+      if (!hit || hit.isRoute || hit.isSearch) return null
 
       const entry = getIndex().get(hit.bag)
       const site = entry?.sites[0]

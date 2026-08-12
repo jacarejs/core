@@ -16,6 +16,14 @@ describe('addressAtOffset', () => {
     expect(route.isRoute).toBe(true)
     expect(route.resolveExpr).toBe('getRouteParam("id")')
   })
+
+  it('resolves @search as reserved search sugar', () => {
+    const text = '${@search/q}'
+    const hit = addressAtOffset(text, text.indexOf('@search') + 1)!
+    expect(hit.isSearch).toBe(true)
+    expect(hit.isRoute).toBe(false)
+    expect(hit.resolveExpr).toBe('getRouteSearch("q")')
+  })
 })
 
 describe('buildBagIndexFromSources', () => {
@@ -73,5 +81,18 @@ describe('formatMeshHoverMarkdown', () => {
     })
     expect(md).toContain('**Route param**')
     expect(md).toContain('reserved')
+  })
+
+  it('describes search sugar', () => {
+    const md = formatMeshHoverMarkdown({
+      bag: 'search',
+      key: 'q',
+      resolveExpr: 'getRouteSearch("q")',
+      isRoute: false,
+      isSearch: true,
+      entry: undefined,
+    })
+    expect(md).toContain('**Search param**')
+    expect(md).toContain('getRouteSearch("q")')
   })
 })

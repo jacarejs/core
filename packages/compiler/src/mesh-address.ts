@@ -31,6 +31,9 @@ export function meshAddressResolveExpr(bag: string, key: string): string {
   if (bag === 'route') {
     return `getRouteParam(${JSON.stringify(key)})`
   }
+  if (bag === 'search') {
+    return `getRouteSearch(${JSON.stringify(key)})`
+  }
   return `getBag(${JSON.stringify(bag)})?.${key}`
 }
 

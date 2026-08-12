@@ -65,6 +65,7 @@ describe('meshAddressResolveExpr', () => {
   it('resolves bag and route sugar', () => {
     expect(meshAddressResolveExpr('cart', 'count')).toBe('getBag("cart")?.count')
     expect(meshAddressResolveExpr('route', 'id')).toBe('getRouteParam("id")')
+    expect(meshAddressResolveExpr('search', 'q')).toBe('getRouteSearch("q")')
   })
 })
 

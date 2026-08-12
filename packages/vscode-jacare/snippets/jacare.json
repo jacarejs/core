@@ -303,6 +303,13 @@
     ],
     "description": "Active nav path param — ${@route/id} via getRouteParam (createRoute still preferred in JS)"
   },
+  "Search param sugar": {
+    "prefix": ["jcr-search", "@search"],
+    "body": [
+      "\\${@search/${1:q}}"
+    ],
+    "description": "Active nav search — ${@search/q} via getRouteSearch"
+  },
   "Focus target": {
     "prefix": ["jcr-focus", "data-jacare-focus"],
     "body": [

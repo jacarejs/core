@@ -16,6 +16,7 @@ export type MeshHoverInput = {
   key: string
   resolveExpr: string
   isRoute: boolean
+  isSearch?: boolean
   entry: BagIndexEntry | undefined
   /** Workspace-relative path for display, if known. */
   relativePath?: string
@@ -37,6 +38,22 @@ export function formatMeshHoverMarkdown(input: MeshHoverInput): string {
       'Active nav params via `createRoute` / `createNav` — not a `createBag` port.',
       '',
       '[Pulse bags — Lab](https://jacarejs.github.io/core/lab/#/bag)',
+    ].join('\n')
+  }
+
+  if (input.isSearch) {
+    return [
+      `**Search param** \`${address}\``,
+      '',
+      `| | |`,
+      `| --- | --- |`,
+      `| Bag | \`search\` (reserved) |`,
+      `| Key | \`${input.key}\` |`,
+      `| Resolves to | \`${input.resolveExpr}\` |`,
+      '',
+      'Active `?key=` via `createRoute` / `createNav` — not a `createBag` port.',
+      '',
+      '[Navigation — Lab](https://jacarejs.github.io/core/lab/#/nav)',
     ].join('\n')
   }
 

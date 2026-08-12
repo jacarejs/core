@@ -7,6 +7,7 @@ import {
 export type AddressAtCursor = MeshAddressHit & {
   resolveExpr: string
   isRoute: boolean
+  isSearch: boolean
 }
 
 export function addressAtOffset(text: string, offset: number): AddressAtCursor | null {
@@ -16,5 +17,6 @@ export function addressAtOffset(text: string, offset: number): AddressAtCursor |
     ...hit,
     resolveExpr: meshAddressResolveExpr(hit.bag, hit.key),
     isRoute: hit.bag === 'route',
+    isSearch: hit.bag === 'search',
   }
 }
