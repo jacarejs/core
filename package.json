@@ -48,7 +48,7 @@
     "pages:prepare": "node scripts/prepare-pages-site.mjs"
   },
   "devDependencies": {
-    "@jacare/cli": "0.1.16",
+    "@jacare/cli": "0.1.17",
     "@types/node": "^22.10.0",
     "happy-dom": "^15.11.7",
     "typescript": "^5.7.2",

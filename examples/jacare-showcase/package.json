@@ -18,12 +18,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@jacare/core": "0.1.16"
+    "@jacare/core": "0.1.17"
   },
   "devDependencies": {
-    "@jacare/cli": "0.1.16",
-    "@jacare/devtools": "0.1.16",
-    "@jacare/vite-plugin": "0.1.16",
+    "@jacare/cli": "0.1.17",
+    "@jacare/devtools": "0.1.17",
+    "@jacare/vite-plugin": "0.1.17",
     "vite": "^6.0.3"
   }
 }

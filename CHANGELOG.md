@@ -10,6 +10,52 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.17](https://github.com/jacarejs/core/compare/v0.1.16...v0.1.17) - 2026-08-12
+
+### Added
+
+- **examples:** add Jacaré Learning path tutorial ([da1df82](https://github.com/jacarejs/core/commit/da1df828606c4304003b4696b705335eced011a4))
+- **nav:** add @search/q sugar and fix base path boundary ([c681a2f](https://github.com/jacarejs/core/commit/c681a2f16aeb9374568186a12aabcfb5a9b4a416))
+- **cli:** add jacare bake for static HTML per route (I-30) ([3e9e796](https://github.com/jacarejs/core/commit/3e9e7962894bb49f8a1cc48d31cf690b0285e38c))
+
+### Fixed
+
+- **learning:** call nextGo/nextHref for next lesson link ([4e1e7a5](https://github.com/jacarejs/core/commit/4e1e7a5c79d20b163897cd136d048da67fe01a18))
+- **learning:** resolve unit lesson ids and return to path ([1d74c63](https://github.com/jacarejs/core/commit/1d74c63f94fd6ee0ad1ae89d9b43e2cbf3b18947))
+- **compiler/vscode:** resolve @search as getRouteSearch ([1d256ea](https://github.com/jacarejs/core/commit/1d256ea54ce071e3c28c883fef2fb9cab635ae3a))
+- **runtime:** harden effect cleanup and computed init (#82 #83) ([3b3a268](https://github.com/jacarejs/core/commit/3b3a2683ab3b6f06a1544aae0533addb0c1b8caa))
+- **compiler:** reactive class expr and lexical rewrite (#75 #74 #81) ([810bea7](https://github.com/jacarejs/core/commit/810bea759c3710d364c69332d035272e85d7a76b))
+- **security:** mitigate P2 V-03 through V-06 ([ed2d51b](https://github.com/jacarejs/core/commit/ed2d51b830ef7c5fcbae93b122a8b063f4300699))
+- **studio:** require Run before executing shared link code (V-01) ([f13baa9](https://github.com/jacarejs/core/commit/f13baa9dd0df312a27722c13a3126cdd40f30b3b))
+- **chrome-devtools:** require bridge token for page-hook RPCs (V-02) ([1b10379](https://github.com/jacarejs/core/commit/1b103793ce7c75b6fb31967ef9da50ab2368db74))
+- **nav:** reject go() when beforeGo throws (#79) ([240c10c](https://github.com/jacarejs/core/commit/240c10c375d5e3543fddee502bb219673dae23f7))
+- **nav:** ignore stale lazy mount rejects (#80) ([30c6896](https://github.com/jacarejs/core/commit/30c6896364921ac041b4029948079f1658aefca5))
+- **examples:** resolve Jacaré logo under Pages base path ([085c3e8](https://github.com/jacarejs/core/commit/085c3e8a7df0408f48c12ece77484408382ee62a))
+- **lab:** keep mobile sidebar brand below the topbar ([502d7e0](https://github.com/jacarejs/core/commit/502d7e08fe579aa39dceafb1d116de939298ec45))
+- **vscode:** bump @jacare/compiler to 0.1.16 for mesh exports ([7d9a86d](https://github.com/jacarejs/core/commit/7d9a86d8517c6b5091b913fe370b38db5fbb79f8))
+- **vscode:** stop vsce from packaging monorepo workspace files ([faa6f60](https://github.com/jacarejs/core/commit/faa6f60a4cb20ad3dd5cf3c498356e78c09d81ac))
+
+### Changed
+
+- **learning:** tighten mobile journey layout ([2000c30](https://github.com/jacarejs/core/commit/2000c30c3677066704f6191c479c2f1d0ef483b8))
+- **learning:** animate journey station cards ([9479ab1](https://github.com/jacarejs/core/commit/9479ab14a4d78c83e112364ed2c9b9316b309289))
+- **learning:** pad quiz feedback panel ([137160f](https://github.com/jacarejs/core/commit/137160f969aec028ab6c3ee7052a441b6904d141))
+- **learning:** make chapter headers sticky ([631b2aa](https://github.com/jacarejs/core/commit/631b2aa24bbb96817ec9dd0b587855d9cd8c2ff7))
+
+### Documentation
+
+- align search, bake, forms, and suite count ([b83763e](https://github.com/jacarejs/core/commit/b83763e4f94db24f7c220e1c49fbcdfab943541b))
+- **lab:** feature URL Mesh path and forms footguns ([9c4d21f](https://github.com/jacarejs/core/commit/9c4d21f09a3ce03ceaf39a2386e7d316cd26ea0c))
+- **api:** teach bookmark and share URL activation ([c696110](https://github.com/jacarejs/core/commit/c696110384279770f159934326226cfd109f0242))
+- **lab:** teach URL-activated screens on /nav ([c2ae9c5](https://github.com/jacarejs/core/commit/c2ae9c501277b908514128ba6add2fe23a9ba2a4))
+- **ssr:** document mixed-text and component SSR limits (#77 #78) ([6e35721](https://github.com/jacarejs/core/commit/6e3572148f115ca3c830b9c7b2acf5ba8ebbf71c))
+- align public honesty with 0.1.16 and live island props ([f903c2f](https://github.com/jacarejs/core/commit/f903c2f8ddc26b0cbeccd03856163d14690e2cc1))
+
+### Maintenance
+
+- **pages:** deploy Jacaré Learning and document the live demo ([a2e74d4](https://github.com/jacarejs/core/commit/a2e74d43dae02b57eb05de0dd670efdfbf68b63a))
+- tag before publish and allowlist Chrome ZIP (#93 #94 #95 #99) ([fef5ae2](https://github.com/jacarejs/core/commit/fef5ae2104209d7e528daa08ba561481cf9a6c92))
+
 ## [0.1.16](https://github.com/jacarejs/core/compare/v0.1.15...v0.1.16) - 2026-07-30
 
 ### Added
