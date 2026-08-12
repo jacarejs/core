@@ -1,0 +1,137 @@
+import { pulse, derive } from '@jacare/core'
+import SwIcon from './SwIcon.jcr'
+
+const query = pulse('')
+const selected = pulse('')
+const icons = pulse([])
+const status = pulse('Loading icons…')
+
+async function loadIcons() {
+  try {
+    const base = import.meta.env.BASE_URL || '/'
+    const res = await fetch(`${base}icons/iconfont.json`)
+    const data = await res.json()
+    icons.set(Array.isArray(data) ? data : [])
+    if (data[0]?.id) selected.set(data[0].id)
+    status.set(`${data.length} icons`)
+  } catch (err) {
+    status.set('Could not load iconfont.json')
+  }
+}
+
+loadIcons()
+
+const filtered = derive(() => {
+  const q = query().trim().toLowerCase()
+  const list = icons()
+  if (!q) return list
+  return list.filter((icon) => {
+    const classMatch = icon.className?.toLowerCase().includes(q)
+    const tagMatch = Array.isArray(icon.tags) && icon.tags.some((t) => String(t).toLowerCase().includes(q))
+    const code = icon.code ? icon.code.toString(16) : ''
+    return classMatch || tagMatch || code.includes(q.replace('\\u', '').replace(/^u/, ''))
+  })
+})
+
+const selectedIcon = derive(() => {
+  const id = selected()
+  return filtered().find((icon) => icon.id === id) || filtered()[0] || null
+})
+
+const snippet = derive(() => {
+  const icon = selectedIcon()
+  if (!icon) return '<!-- select an icon -->'
+  return `<i class="${icon.className}" role="img" aria-label="${icon.id} icon"></i>`
+})
+
+const hasSelection = derive(() => !!selectedIcon())
+
+function onSearchInput(event) {
+  query.set(event.target.value || '')
+}
+
+function pick(id) {
+  selected.set(id)
+}
+
+async function copyClass() {
+  const icon = selectedIcon()
+  if (!icon) return
+  try {
+    await navigator.clipboard.writeText(icon.className)
+    status.set(`Copied ${icon.className}`)
+  } catch (_) {
+    status.set('Clipboard blocked')
+  }
+}
+
+export <view>
+  <div class="page">
+    <header class="hero">
+      <img class="logo" src="/jacare-logo.png" alt="Jacaré" width="56" height="56" />
+      <div>
+        <h1>Jacaré Icons</h1>
+        <p class="lede">
+          Fine-grained icon gallery powered by Jacaré + <code>swfont</code>.
+          Search updates only the list — no virtual DOM re-render.
+        </p>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <input
+        class="search"
+        type="search"
+        placeholder="Search class, tag, or unicode…"
+        value=${query}
+        on-input=${onSearchInput}
+        aria-label="Search icons"
+      />
+      <span class="stat">${status}</span>
+      <span class="stat">${() => `${filtered().length} visible`}</span>
+    </section>
+
+    <div class="layout">
+      <aside class="panel">
+        <p class="eyebrow">Preview</p>
+        #if hasSelection()
+          <div class="preview">
+            <SwIcon :name=${() => selectedIcon().id} :label=${() => selectedIcon().id} :size=${48} />
+            <code>${() => selectedIcon().className}</code>
+            <code class="muted">${() => `\\u${selectedIcon().code.toString(16)}`}</code>
+            <pre>${snippet}</pre>
+            <button class="btn" type="button" on-click=${copyClass}>Copy class</button>
+          </div>
+        #end
+        <p class="hint">
+          Sprite:
+          <code>&lt;use href="/icons/swfont.sprite.svg#swicon-shield"&gt;</code>
+        </p>
+      </aside>
+
+      <ul class="grid">
+        #for filtered() as icon (icon.id)
+          <li
+            class="card"
+            class-selected=${() => selected() === icon.id}
+            on-click=${() => pick(icon.id)}
+          >
+            <div class="glyph">
+              <SwIcon :name=${icon.id} :label=${icon.id} :size=${36} />
+            </div>
+            <strong>${icon.className}</strong>
+            <span class="muted">${() => `\\u${icon.code.toString(16)}`}</span>
+          </li>
+        #end
+      </ul>
+    </div>
+
+    <footer class="footer">
+      <a href="https://github.com/jacarejs/core">jacarejs/core</a>
+      ·
+      <a href="https://heberalmeida.github.io/gulp-icon-font/">swfont gallery</a>
+      ·
+      <a href="https://github.com/heberalmeida/gulp-icon-font">gulp-icon-font</a>
+    </footer>
+  </div>
+</view>

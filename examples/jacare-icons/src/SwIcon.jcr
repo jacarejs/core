@@ -1,0 +1,28 @@
+export <contract>
+  props: {
+    name: { type: 'string', required: true }
+    label: { type: 'string', default: '' }
+    size: { type: 'number', default: 28 }
+  }
+</contract>
+
+function read(value) {
+  return typeof value === 'function' ? value() : value
+}
+
+export <view>
+  <i
+    class=${() => `swicon-${read(name)}`}
+    style---size=${() => `${read(size)}px`}
+    role="img"
+    aria-label=${() => read(label) || read(name)}
+  ></i>
+</view>
+
+export <style>
+i[class^='swicon-'] {
+  font-size: var(--size, 28px);
+  line-height: 1;
+  color: inherit;
+}
+</style>
