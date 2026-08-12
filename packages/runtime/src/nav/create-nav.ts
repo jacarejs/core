@@ -28,6 +28,7 @@ type NavRequest = {
   mode: 'go' | 'swap'
   focus?: boolean | string
   resolve: () => void
+  reject: (error: unknown) => void
 }
 
 function screenLoadErrorMessage(error: unknown): string {
@@ -157,8 +158,9 @@ export function createNav(options: NavOptions): Nav {
         try {
           pendingFocus = request.focus
           await navigateOnce(request.path, request.mode)
-        } finally {
           request.resolve()
+        } catch (error) {
+          request.reject(error)
         }
       }
     } finally {
@@ -171,12 +173,13 @@ export function createNav(options: NavOptions): Nav {
     mode: 'go' | 'swap',
     options?: NavGoOptions,
   ): Promise<void> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       navigateQueue.push({
         path,
         mode,
         ...(options?.focus !== undefined ? { focus: options.focus } : {}),
         resolve,
+        reject,
       })
       void drainNavigateQueue()
     })

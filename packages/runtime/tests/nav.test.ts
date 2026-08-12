@@ -210,6 +210,38 @@ describe('createNav', () => {
     expect(normalizePath(window.location.pathname)).toBe('/login')
   })
 
+  it('#79 rejects go when beforeGo throws and keeps draining the queue', async () => {
+    const Home = vi.fn((target: HTMLElement) => {
+      target.textContent = 'home'
+      return () => {}
+    })
+    const About = vi.fn((target: HTMLElement) => {
+      target.textContent = 'about'
+      return () => {}
+    })
+
+    const nav = createNav({
+      screens: {
+        '/': Home,
+        '/about': About,
+      },
+      beforeGo: (to) => {
+        if (to.path === '/about') throw new Error('blocked')
+      },
+    })
+
+    const target = document.createElement('div')
+    nav.attach(target)
+    await flush()
+
+    await expect(nav.go('/about')).rejects.toThrow('blocked')
+    await nav.go('/')
+    await flush()
+
+    expect(Home).toHaveBeenCalled()
+    expect(target.textContent).toBe('home')
+  })
+
   it('warms lazy module default exports', async () => {
     const load = vi.fn(async () => ({
       default: (target: HTMLElement) => {
