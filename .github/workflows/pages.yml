@@ -59,6 +59,12 @@ jobs:
           JACARE_BASE: /core/lab/
         run: yarn build
 
+      - name: Build Learning demo
+        working-directory: examples/jacare-learning
+        env:
+          JACARE_BASE: /core/learning/
+        run: yarn build
+
       - name: Build Studio demo
         working-directory: examples/jacare-studio
         env:
@@ -100,6 +106,7 @@ jobs:
           test -f site/todo/index.html
           test -f site/bmi/index.html
           test -f site/lab/index.html
+          test -f site/learning/index.html
           test -f site/studio/index.html
           test -f site/island/index.html
           test -f site/island-react/index.html

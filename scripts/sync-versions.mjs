@@ -21,6 +21,7 @@ const EXAMPLE_PACKAGES = [
   'examples/jacare-showcase',
   'examples/jacare-bmi',
   'examples/jacare-lab',
+  'examples/jacare-learning',
   'examples/jacare-studio',
   'examples/jacare-island',
   'examples/jacare-island-react',

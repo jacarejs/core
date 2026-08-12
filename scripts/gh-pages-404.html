@@ -10,6 +10,7 @@
         var hash = location.hash
         var href = path + search + hash
         var isLab = path.indexOf('/core/lab') === 0
+        var isLearning = path.indexOf('/core/learning') === 0
         var isShowcase = path.indexOf('/core/showcase') === 0
         var isTodo = path.indexOf('/core/todo') === 0
         var isBmi = path.indexOf('/core/bmi') === 0
@@ -19,6 +20,9 @@
         if (isLab) {
           base = '/core/lab/'
           target = '/core/lab/'
+        } else if (isLearning) {
+          base = '/core/learning/'
+          target = '/core/learning/'
         } else if (isShowcase) {
           base = '/core/showcase/'
           target = '/core/showcase/'

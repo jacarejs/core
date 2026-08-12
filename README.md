@@ -27,6 +27,7 @@
   <a href="https://jacarejs.github.io/core/showcase/"><img src="https://img.shields.io/badge/demo-Showcase-78c018.svg" alt="Showcase demo" /></a>
   <a href="https://jacarejs.github.io/core/bmi/"><img src="https://img.shields.io/badge/demo-Scale%20BMI-78c018.svg" alt="BMI demo" /></a>
   <a href="https://jacarejs.github.io/core/lab/"><img src="https://img.shields.io/badge/demo-Lab%20API%20tutorial-78c018.svg" alt="Lab demo" /></a>
+  <a href="https://jacarejs.github.io/core/learning/"><img src="https://img.shields.io/badge/demo-Learning-78c018.svg" alt="Learning demo" /></a>
   <a href="https://jacarejs.github.io/core/studio/"><img src="https://img.shields.io/badge/demo-Studio-78c018.svg" alt="Studio demo" /></a>
   <a href="https://jacarejs.github.io/ui/"><img src="https://img.shields.io/badge/docs-Jacaré%20UI-78c018.svg" alt="Jacaré UI" /></a>
 </p>
@@ -54,6 +55,7 @@ Repository: [github.com/jacarejs/core](https://github.com/jacarejs/core)
 | Topic | Link |
 |-------|------|
 | **Tutorial (Jacaré Lab)** | [Live](https://jacarejs.github.io/core/lab/) · [`examples/jacare-lab`](examples/jacare-lab) · `yarn lab:dev` |
+| **Learning (path)** | [Live](https://jacarejs.github.io/core/learning/) · [`examples/jacare-learning`](examples/jacare-learning) · `yarn learning:dev` |
 | **Studio (playground)** | [Live](https://jacarejs.github.io/core/studio/) · [`examples/jacare-studio`](examples/jacare-studio) · `yarn studio:dev` |
 | **Jacaré UI** | [Docs](https://jacarejs.github.io/ui/) · [`@jacare/ui`](https://www.npmjs.com/package/@jacare/ui) · [github.com/jacarejs/ui](https://github.com/jacarejs/ui) — accessible, themeable components |
 | **Island (embed)** | [Live](https://jacarejs.github.io/core/island/) · [`examples/jacare-island`](examples/jacare-island) · `yarn island:dev` · [docs/island.md](docs/island.md) |
@@ -187,7 +189,7 @@ Jacaré asks a different question: **why re-render anything when only one text n
 | Scaffolding | `create-jacare` | `npm create jacare@latest` |
 | UI kit | [`@jacare/ui`](https://www.npmjs.com/package/@jacare/ui) | Accessible, themeable components — [docs](https://jacarejs.github.io/ui/) |
 
-Live demos: [**Lab (tutorial)**](https://jacarejs.github.io/core/lab/) · [**Studio**](https://jacarejs.github.io/core/studio/) · [Todo app](https://jacarejs.github.io/core/todo/) · [Showcase](https://jacarejs.github.io/core/showcase/) · [Scale BMI](https://jacarejs.github.io/core/bmi/) · [**Jacaré UI**](https://jacarejs.github.io/ui/)
+Live demos: [**Lab (tutorial)**](https://jacarejs.github.io/core/lab/) · [**Learning**](https://jacarejs.github.io/core/learning/) · [**Studio**](https://jacarejs.github.io/core/studio/) · [Todo app](https://jacarejs.github.io/core/todo/) · [Showcase](https://jacarejs.github.io/core/showcase/) · [Scale BMI](https://jacarejs.github.io/core/bmi/) · [**Jacaré UI**](https://jacarejs.github.io/ui/)
 
 Full docs: [API](docs/api.md) · [Jacaré UI](https://jacarejs.github.io/ui/) · [Pulse bags](docs/api.md#3b-pulse-bags-shared-state) · [Events](docs/api.md#6-events-on---) · [`#if`](docs/api.md#7-control-flow--if) · [`#for`](docs/api.md#8-control-flow--for) · [Cookbook](docs/api.md#13b-cookbook--if--for--events--props--lifecycle)
 
@@ -242,6 +244,7 @@ No provider. No props drilling. Open **Lab → Pulse bags** for the architecture
 | Typed model props (`model` + `bind-*`) | ✓ — defaults, required, Vite + CLI validation |
 | Pulse bags / Mesh | ✓ — native shared cells · Mesh Ports · Lab `/bag` · [§3b](docs/api.md#3b-pulse-bags-shared-state) |
 | Jacaré Lab (API tutorial) | ✓ — `examples/jacare-lab` · [live](https://jacarejs.github.io/core/lab/) |
+| Jacaré Learning (path) | ✓ — `examples/jacare-learning` · [live](https://jacarejs.github.io/core/learning/) |
 
 ## Packages
 
@@ -652,6 +655,7 @@ See also: [@jacare/core](https://www.npmjs.com/package/@jacare/core) · [@jacare
 | Demo | Badges | URL | What to explore |
 |------|--------|-----|-----------------|
 | **Lab (tutorial)** | [![demo](https://img.shields.io/badge/tutorial-featured-78c018.svg)](https://jacarejs.github.io/core/lab/) | [jacarejs.github.io/core/lab](https://jacarejs.github.io/core/lab/) | **Featured** — full API walkthrough with View code modals |
+| **Learning** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/learning/) | [jacarejs.github.io/core/learning](https://jacarejs.github.io/core/learning/) | Duolingo-style path — XP, unlocks, quizzes (en / pt-BR / es) |
 | **Jacaré UI** | [![docs](https://img.shields.io/badge/docs-live-78c018.svg)](https://jacarejs.github.io/ui/) | [jacarejs.github.io/ui](https://jacarejs.github.io/ui/) | Official component library — accessible, themeable, signal-powered |
 | **Studio** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/studio/) | [jacarejs.github.io/core/studio](https://jacarejs.github.io/core/studio/) | Live `.jcr` editor — compile, mount, share URL |
 | **Todo app** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/todo/) | [jacarejs.github.io/core/todo](https://jacarejs.github.io/core/todo/) | Tasks, forms, keyed lists, tutorial routes |
@@ -666,6 +670,7 @@ Run locally:
 
 ```bash
 yarn lab:dev        # Jacaré Lab (tutorial) — http://localhost:3003
+yarn learning:dev   # Jacaré Learning — http://localhost:3010
 yarn studio:dev     # Jacaré Studio — http://localhost:3005
 yarn showcase:dev   # http://localhost:3004
 yarn example:dev    # jacare-todo — http://localhost:3001

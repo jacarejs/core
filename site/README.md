@@ -16,6 +16,7 @@ JACARE_BASE=/core/todo/ yarn example:build
 JACARE_BASE=/core/showcase/ yarn showcase:build
 JACARE_BASE=/core/bmi/ yarn bmi:build
 JACARE_BASE=/core/lab/ yarn lab:build
+JACARE_BASE=/core/learning/ yarn learning:build
 JACARE_BASE=/core/studio/ yarn studio:build
 JACARE_BASE=/core/island/ yarn island:build
 JACARE_BASE=/core/island-react/ yarn island-react:build

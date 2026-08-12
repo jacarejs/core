@@ -16,6 +16,7 @@ const demos = [
   'showcase',
   'bmi',
   'lab',
+  'learning',
   'studio',
   'island',
   'island-react',
