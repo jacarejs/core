@@ -89,6 +89,12 @@ jobs:
           JACARE_BASE: /core/island-angular/
         run: yarn build
 
+      - name: Build Icons demo
+        working-directory: examples/jacare-icons
+        env:
+          JACARE_BASE: /core/icons/
+        run: yarn build
+
       - name: Prepare Pages site
         run: yarn pages:prepare
 
@@ -105,6 +111,7 @@ jobs:
           test -f site/island-react/index.html
           test -f site/island-vue/index.html
           test -f site/island-angular/index.html
+          test -f site/icons/index.html
           echo "Pages artifact:"
           find site -maxdepth 2 -type f | sort
 

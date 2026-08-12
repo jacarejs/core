@@ -60,6 +60,7 @@ Repository: [github.com/jacarejs/core](https://github.com/jacarejs/core)
 | **Island × React** | [Live](https://jacarejs.github.io/core/island-react/) · [`examples/jacare-island-react`](examples/jacare-island-react) · `yarn island-react:dev` |
 | **Island × Vue** | [Live](https://jacarejs.github.io/core/island-vue/) · [`examples/jacare-island-vue`](examples/jacare-island-vue) · `yarn island-vue:dev` |
 | **Island × Angular** | [Live](https://jacarejs.github.io/core/island-angular/) · [`examples/jacare-island-angular`](examples/jacare-island-angular) · `yarn island-angular:dev` |
+| **Icons (swfont)** | [Live](https://jacarejs.github.io/core/icons/) · [`examples/jacare-icons`](examples/jacare-icons) · `yarn icons:dev` · [gulp-icon-font](https://github.com/heberalmeida/gulp-icon-font) |
 | **API reference (full)** | [docs/api.md](docs/api.md) |
 | **Language reference** | [docs/language-reference.md](docs/language-reference.md) — reserved words, all binds, view/style/contract, CLI |
 | **Import catalog** | [docs/api.md §20](docs/api.md#20-import-catalog--everything-you-can-import) · [Lab `/helpers`](https://jacarejs.github.io/core/lab/#/helpers) |
@@ -661,6 +662,7 @@ See also: [@jacare/core](https://www.npmjs.com/package/@jacare/core) · [@jacare
 | **Island × React** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/island-react/) | [jacarejs.github.io/core/island-react](https://jacarejs.github.io/core/island-react/) | Same islands inside a React host |
 | **Island × Vue** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/island-vue/) | [jacarejs.github.io/core/island-vue](https://jacarejs.github.io/core/island-vue/) | Same islands inside a Vue 3 host |
 | **Island × Angular** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/island-angular/) | [jacarejs.github.io/core/island-angular](https://jacarejs.github.io/core/island-angular/) | Same islands inside an Angular host |
+| **Icons** | [![demo](https://img.shields.io/badge/demo-live-78c018.svg)](https://jacarejs.github.io/core/icons/) | [jacarejs.github.io/core/icons](https://jacarejs.github.io/core/icons/) | swfont gallery with reactive search |
 
 Run locally:
 
@@ -674,6 +676,7 @@ yarn island:dev     # Island embed — http://localhost:3006
 yarn island-react:dev     # Island × React — http://localhost:3007
 yarn island-vue:dev       # Island × Vue — http://localhost:3008
 yarn island-angular:dev   # Island × Angular — http://localhost:3009
+yarn icons:dev            # Icons gallery — http://localhost:3010
 ```
 
 ---

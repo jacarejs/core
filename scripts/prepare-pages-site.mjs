@@ -21,6 +21,7 @@ const demos = [
   'island-react',
   'island-vue',
   'island-angular',
+  'icons',
 ]
 
 function requireDist(name) {

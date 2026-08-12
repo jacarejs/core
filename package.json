@@ -37,6 +37,8 @@
     "island-vue:build": "yarn workspace jacare-island-vue build",
     "island-angular:dev": "yarn workspace jacare-island-angular dev",
     "island-angular:build": "yarn workspace jacare-island-angular build",
+    "icons:dev": "yarn workspace jacare-icons dev",
+    "icons:build": "yarn workspace jacare-icons build",
     "bench": "yarn build && node benchmarks/run.mjs",
     "changelog": "node scripts/changelog.mjs preview",
     "changelog:bootstrap": "node scripts/changelog.mjs bootstrap",
