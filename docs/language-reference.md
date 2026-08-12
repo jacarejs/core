@@ -155,6 +155,7 @@ Unknown contract fields fail compile / `jacare check`.
 | `${@bag/key}` | Text / attrs / `#if` / `#for` / events | `getBag('bag')?.key` |
 | `@bag/key` inside `${…}` | Same | Same Mesh Port as an imported `bag.key` |
 | `${@route/key}` | Text / attrs / `#if` / events | `getRouteParam('key')` — active nav path param |
+| `${@search/key}` | Text / attrs / `#if` / events | `getRouteSearch('key')` — active nav search |
 
 Bag / key ids may include hyphens (`@lab-cart/count`). Reserved bag id `route` is for nav params only — keep using `createRoute(nav.where)` in JS.
 

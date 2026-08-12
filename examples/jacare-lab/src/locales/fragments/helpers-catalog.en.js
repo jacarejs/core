@@ -156,6 +156,10 @@ export default {
       usage: "Reactive getter for an active nav path param.",
       about: "Used by template sugar ${@route/id}. Returns a getter that tracks nav.where. Prefer createRoute(nav.where) in JS for typed helpers and search keys.",
     },
+    getRouteSearch: {
+      usage: "Reactive getter for an active nav search key.",
+      about: "Used by template sugar ${@search/q}. Returns a getter that tracks nav.where().search. One form only — use this sugar in templates or route.search('q') from createRoute in script.",
+    },
     routeParam: {
       usage: "Read a path param as a reactive getter.",
       about: "Returns a getter for a path parameter (for example :id). Call id() in script or templates; it tracks navigation so the UI updates when the param changes.",

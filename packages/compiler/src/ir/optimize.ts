@@ -43,7 +43,10 @@ function markCpwOp(op: LeafBindingOp): LeafBindingOp {
 }
 
 function isCpwMesh(source: { kind: string; bag?: string; address?: boolean }): boolean {
-  return source.kind === 'mesh' && !(source.address === true && source.bag === 'route')
+  return (
+    source.kind === 'mesh' &&
+    !(source.address === true && (source.bag === 'route' || source.bag === 'search'))
+  )
 }
 
 export type OptimizedIf =

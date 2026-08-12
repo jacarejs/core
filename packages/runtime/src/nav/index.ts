@@ -21,6 +21,7 @@ export { setNavTitle, getNavTitle } from './title.js'
 export {
   createRoute,
   getRouteParam,
+  getRouteSearch,
   routeHref,
   routeParam,
   routeSearch,

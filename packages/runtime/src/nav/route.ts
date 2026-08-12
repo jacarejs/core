@@ -69,3 +69,20 @@ export function getRouteParam(name: string): () => string | undefined {
     }
   }
 }
+
+/**
+ * Template sugar `${@search/q}` — returns a getter that tracks the active nav search.
+ * One form only (Lex): prefer this sugar or `route.search('q')` from createRoute — not both APIs.
+ */
+export function getRouteSearch(name: string): () => string | undefined {
+  return () => {
+    try {
+      const g = globalThis as typeof globalThis & {
+        __JACARE_NAV__?: { nav: { where: () => NavPlace } }
+      }
+      return g.__JACARE_NAV__?.nav.where().search[name]
+    } catch {
+      return undefined
+    }
+  }
+}

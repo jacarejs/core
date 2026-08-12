@@ -156,6 +156,10 @@ export default {
       usage: "Getter reativo para um parâmetro de path do nav ativo.",
       about: "Usado pelo açúcar de template ${@route/id}. Retorna um getter que rastreia nav.where. Prefira createRoute(nav.where) em JS para helpers tipados e chaves de busca.",
     },
+    getRouteSearch: {
+      usage: "Getter reativo para uma chave de search do nav ativo.",
+      about: "Usado pelo açúcar ${@search/q}. Retorna um getter que rastreia nav.where().search. Uma forma só — use o sugar no template ou route.search('q') do createRoute no script.",
+    },
     routeParam: {
       usage: "Leia um parâmetro de path como getter reativo.",
       about: "Retorna um getter para um parâmetro de path (por exemplo :id). Chame id() em script ou templates; ele rastreia a navegação para que a UI atualize quando o parâmetro mudar.",

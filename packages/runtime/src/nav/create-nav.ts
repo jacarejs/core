@@ -405,7 +405,8 @@ function exposeNavForDevtools(nav: Nav, base: string, screenPatterns: string[]):
 function stripBase(pathname: string, base: string): string {
   const path = normalizePath(pathname)
   if (base === '/') return path
-  if (path.startsWith(base)) {
+  if (path === base) return '/'
+  if (path.startsWith(`${base}/`)) {
     return normalizePath(path.slice(base.length) || '/')
   }
   return path

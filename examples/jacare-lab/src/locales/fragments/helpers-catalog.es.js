@@ -156,6 +156,10 @@ export default {
       usage: "Getter reactivo para un parámetro de path del nav activo.",
       about: "Lo usa el azúcar de plantilla ${@route/id}. Devuelve un getter que rastrea nav.where. Prefiere createRoute(nav.where) en JS para helpers tipados y claves de búsqueda.",
     },
+    getRouteSearch: {
+      usage: "Getter reactivo para una clave de search del nav activo.",
+      about: "Lo usa el azúcar ${@search/q}. Devuelve un getter que rastrea nav.where().search. Una sola forma — usa el sugar en plantilla o route.search('q') de createRoute en script.",
+    },
     routeParam: {
       usage: "Lee un parámetro de path como getter reactivo.",
       about: "Devuelve un getter para un parámetro de path (por ejemplo :id). Llama a id() en script o plantillas; rastrea la navegación para que la UI se actualice cuando cambie el parámetro.",

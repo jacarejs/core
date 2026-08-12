@@ -310,6 +310,15 @@ export const IMPORT_CATALOG = [
     path: "/nav",
   },
   {
+    id: "getRouteSearch",
+    pkg: "@jacare/core",
+    groupId: "navigation",
+    name: "getRouteSearch",
+    importLine: "import { getRouteSearch } from '@jacare/core'",
+    example: "import { getRouteSearch } from '@jacare/core'\n\nconst q = getRouteSearch('q')\nq()  // → 'tea' when URL is ?q=tea\n\n// template:\n// <p>${@search/q}</p>",
+    path: "/nav",
+  },
+  {
     id: "routeParam",
     pkg: "@jacare/core",
     groupId: "navigation",

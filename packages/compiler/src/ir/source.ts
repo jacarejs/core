@@ -71,24 +71,31 @@ export function matchMeshAddress(expr: string): BindingSource | null {
 /**
  * Rewrite `@bag/key` / `@bag/key(...)` inside an expression to `getBag('bag')?.key`.
  * Reserved `@route/key` → `getRouteParam('key')()` (active nav params).
+ * Reserved `@search/key` → `getRouteSearch('key')()` (active nav search).
  * Used for events, `#if`, and mixed exprs.
  */
 export function desugarMeshAddresses(expr: string): {
   code: string
   usesGetBag: boolean
   usesGetRouteParam: boolean
+  usesGetRouteSearch: boolean
 } {
   let usesGetBag = false
   let usesGetRouteParam = false
+  let usesGetRouteSearch = false
   const code = expr.replace(MESH_ADDRESS_IN_EXPR_RE, (_m, bag: string, key: string) => {
     if (bag === 'route') {
       usesGetRouteParam = true
       return `getRouteParam(${JSON.stringify(key)})()`
     }
+    if (bag === 'search') {
+      usesGetRouteSearch = true
+      return `getRouteSearch(${JSON.stringify(key)})()`
+    }
     usesGetBag = true
     return `getBag(${JSON.stringify(bag)})?.${key}`
   })
-  return { code, usesGetBag, usesGetRouteParam }
+  return { code, usesGetBag, usesGetRouteParam, usesGetRouteSearch }
 }
 
 /** Local signal name — same rules as resolveSignalExpr. */
@@ -168,10 +175,14 @@ export function bindingSignalName(source: BindingSource): string | null {
  * Cell capture expression for Mesh Port emit.
  * Import form: `cart.count` — address sugar: `getBag("cart")?.count`.
  * Route sugar: `getRouteParam("id")`.
+ * Search sugar: `getRouteSearch("q")`.
  */
 export function meshPortExpr(source: Extract<BindingSource, { kind: 'mesh' }>): string {
   if (source.address && source.bag === 'route') {
     return `getRouteParam(${JSON.stringify(source.key)})`
+  }
+  if (source.address && source.bag === 'search') {
+    return `getRouteSearch(${JSON.stringify(source.key)})`
   }
   if (source.address) {
     return `getBag(${JSON.stringify(source.bag)})?.${source.key}`
@@ -188,6 +199,6 @@ export function isLocalSignalSource(source: BindingSource): boolean {
 export function isDirectCellSource(source: BindingSource): boolean {
   if (isLocalSignalSource(source)) return true
   if (source.kind !== 'mesh') return false
-  if (source.address && source.bag === 'route') return false
+  if (source.address && (source.bag === 'route' || source.bag === 'search')) return false
   return true
 }

@@ -14,6 +14,7 @@ const RUNTIME_IMPORT_ORDER = [
   'runUntracked',
   'getBag',
   'getRouteParam',
+  'getRouteSearch',
   'bindText',
   'bindPropText',
   'bindAttribute',

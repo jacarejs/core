@@ -358,7 +358,7 @@ nav.where.peek    // untracked — current place without subscribing
 ### Route helpers
 
 ```javascript
-import { createRoute, getRouteParam, routeParam, routeSearch, routeHref } from '@jacare/core'
+import { createRoute, getRouteParam, getRouteSearch, routeParam, routeSearch, routeHref } from '@jacare/core'
 
 // Preferred in screens — reactive helpers from nav.where
 export const route = createRoute(nav.where)
@@ -507,7 +507,7 @@ Docs: [island.md](../../docs/island.md) · demo: [`examples/jacare-island`](../.
 `view`, `bindText`, `bindPropText`, `bindAttribute`, `bindProperty`, `bindClass`, `bindModel`, `safeUrl`, `branch`, `reconcileKeyedList`, `showIf`, `ensureScopedStyle`, `mountSlot`
 
 ### Nav
-`createNav`, `lazy`, `screen`, `adaptScreen`, `createRoute`, `getRouteParam`, `routeHref`, `routeParam`, `routeSearch`, `screenProps` · type `NavGoOptions`
+`createNav`, `lazy`, `screen`, `adaptScreen`, `createRoute`, `getRouteParam`, `getRouteSearch`, `routeHref`, `routeParam`, `routeSearch`, `screenProps` · type `NavGoOptions`
 
 ### Forms
 `createForm`

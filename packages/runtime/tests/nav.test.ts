@@ -150,6 +150,42 @@ describe('createNav', () => {
     dispose()
   })
 
+  it('does not strip /application when base is /app (#84)', async () => {
+    window.history.pushState({}, '', '/application')
+    const AppHome = vi.fn((target: HTMLElement) => {
+      target.textContent = 'app-home'
+      return () => {}
+    })
+    const Application = vi.fn((target: HTMLElement) => {
+      target.textContent = 'application'
+      return () => {}
+    })
+    const Missing = vi.fn((target: HTMLElement) => {
+      target.textContent = 'missing'
+      return () => {}
+    })
+
+    const nav = createNav({
+      base: '/app',
+      screens: {
+        '/': AppHome,
+        '/lication': Application,
+      },
+      missing: Missing,
+    })
+
+    const target = document.createElement('div')
+    const dispose = nav.attach(target)
+    await flush()
+
+    expect(AppHome).not.toHaveBeenCalled()
+    expect(Missing).toHaveBeenCalled()
+    expect(target.textContent).toBe('missing')
+
+    dispose()
+    window.history.pushState({}, '', '/')
+  })
+
   it('focuses data-jacare-focus after go({ focus: true })', async () => {
     const Home = vi.fn((target: HTMLElement) => {
       target.innerHTML = '<h1>home</h1>'

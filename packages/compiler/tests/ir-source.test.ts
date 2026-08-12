@@ -93,6 +93,23 @@ describe('lowerBindingSource', () => {
       code: 'getRouteParam("id")() === "1"',
       usesGetBag: false,
       usesGetRouteParam: true,
+      usesGetRouteSearch: false,
+    })
+  })
+
+  it('classifies @search/q as reserved search address', () => {
+    expect(lowerBindingSource('@search/q')).toEqual({
+      kind: 'mesh',
+      bag: 'search',
+      key: 'q',
+      address: true,
+    })
+    expect(bindingSignalName(lowerBindingSource('@search/q')!)).toBe('getRouteSearch("q")')
+    expect(desugarMeshAddresses('@search/q === "x"')).toEqual({
+      code: 'getRouteSearch("q")() === "x"',
+      usesGetBag: false,
+      usesGetRouteParam: false,
+      usesGetRouteSearch: true,
     })
   })
 

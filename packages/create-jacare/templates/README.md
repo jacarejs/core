@@ -1,6 +1,6 @@
 # Jacaré Vite Templates
 
-Starter templates for Jacaré apps using the **Vite CLI** (`vite dev`, `vite build`, `vite preview`).
+**Canon layout:** `src/boot.js` · `src/nav.js` · `src/shell.jcr` · `src/pages/` (not `main.js` / `screens/`).
 
 ## Quick start
 

@@ -256,6 +256,7 @@ Jacaré modules are JavaScript. The tokens below are reserved by the **compiler*
 | `data-jacare-focus` | Focus target after `nav.go(path, { focus: true })` |
 | `${@bag/key}` | Pulse Mesh address |
 | `${@route/key}` | Active nav path param (`getRouteParam`) |
+| `${@search/key}` | Active nav search (`getRouteSearch`) |
 | Contract fields `props` · `pulses` · `slots` · `emits` · `forwards` · `links` | Only valid `<contract>` keys |
 
 ---
@@ -690,6 +691,7 @@ Runtime helpers imported only when the compiler needs them. **Complete catalog w
 | `${prop}` | `bindPropText` | Component prop (signal or string) |
 | `${@bag/key}` | Mesh Port (`getBag` + bind) | Shared bag without local import |
 | `${@route/key}` | Route param (`getRouteParam`) | Active nav path param |
+| `${@search/key}` | Search param (`getRouteSearch`) | Active `?key=` |
 | `bind-href=${url}` / `:href=${url}` | `bindAttribute` | One-way DOM attribute |
 | `:disabled=${busy}` | Attr bind (falsy removes attr) | Boolean attributes |
 | `bind-value=${draft}` | `bindModel(…, 'value')` | Two-way text / number / select |
@@ -1704,6 +1706,7 @@ import {
   screen,
   createRoute,
   getRouteParam,
+  getRouteSearch,
   routeHref,
   routeParam,
   routeSearch,
@@ -1882,24 +1885,28 @@ routeSearch(ctx, 'tab') // → 'feedback' when ?tab=feedback
 
 These are **not** reactive subscriptions — they read the context object you pass. For live UI updates in a mounted screen, use `createRoute(nav.where)`.
 
-### Template sugar — `${@route/id}`
+### Template sugar — `${@route/id}` · `${@search/q}`
 
-When a nav is attached (exposes `__JACARE_NAV__`), templates can read path params without importing `route`:
+When a nav is attached (exposes `__JACARE_NAV__`), templates can read path params and search without importing `route`:
 
 ```html
 <p>Pedido ${@route/id}</p>
+<p>Filtro ${@search/q}</p>
 ```
 
-Compiles to `getRouteParam('id')` (tracks `nav.where`). **`createRoute` remains the preferred JS API** for typed helpers and search keys.
+Compiles to `getRouteParam('id')` / `getRouteSearch('q')` (tracks `nav.where`). **One search form only:** `${@search/q}` in templates, or `route.search('q')` from `createRoute` in script — do not invent a second sugar.
 
 ```javascript
-import { getRouteParam } from '@jacare/core'
+import { getRouteParam, getRouteSearch } from '@jacare/core'
 
 const id = getRouteParam('id')
 id() // string | undefined — reactive when used in effects / bindings
+
+const q = getRouteSearch('q')
+q() // string | undefined — active ?q=
 ```
 
-Reserved Mesh bag id `route` — do not publish a bag named `route` if you use this sugar.
+Reserved Mesh bag ids `route` and `search` — do not publish bags with those names if you use this sugar.
 
 ### Building links — `routeHref`
 
