@@ -5,7 +5,7 @@ export default {
     lead:
       'createForm builds signal-backed fields with validation, dirty tracking, and a ready-to-wire submit handler.',
     tip:
-      'Field uses bind-value (model prop) plus :error=${field.error()} so the child receives the message string. Native checkboxes still need bind-checked on a top-level pulse — that is why newsletter lives beside the form schema.',
+      'Number inputs keep number pulses (#60). handleSubmit is safe to destructure (#62). Call form.dispose() when you create forms dynamically (#61). Field uses bind-value (model prop) plus :error=${field.error()} so the child receives the message string. Native checkboxes still need bind-checked on a top-level pulse — that is why newsletter lives beside the form schema.',
     field: {
       name: 'Name',
       email: 'Email',

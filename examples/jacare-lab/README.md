@@ -10,6 +10,8 @@
 
 **Language reference (complete):** [`docs/language-reference.md`](../../docs/language-reference.md) · Lab lesson [`/language`](https://jacarejs.github.io/core/lab/#/language) — reserved words, all binds, `<view>` / `<style>` / `<contract>`, CLI create/dev/build.
 
+**Learn first (URL + Mesh):** Lab [`/nav`](https://jacarejs.github.io/core/lab/#/nav) — the URL activates the screen (`jacare-go`, `${@route/…}`, bookmark/share). Lab [`/bag`](https://jacarejs.github.io/core/lab/#/bag) — Mesh in 30s (`createBag`, `${@lab-mesh30/count}`, `/bag/checkout`). API: [`docs/api.md` §11](../../docs/api.md#11-navigation) · §3b Mesh.
+
 **Import catalog:** [`docs/api.md` §20](../../docs/api.md#20-import-catalog--everything-you-can-import) · Lab [`/helpers`](https://jacarejs.github.io/core/lab/#/helpers) — every symbol you can import, with a detailed English explanation, import line, and example (`@jacare/core`, compiler, vite-plugin, meta, CLI, and `.jcr` exports).
 
 Live: [jacarejs.github.io/core/lab](https://jacarejs.github.io/core/lab/) · Studio: [jacarejs.github.io/core/studio](https://jacarejs.github.io/core/studio/) · UI: [jacarejs.github.io/ui](https://jacarejs.github.io/ui/)
@@ -17,6 +19,8 @@ Live: [jacarejs.github.io/core/lab](https://jacarejs.github.io/core/lab/) · Stu
 **i18n:** Lab chrome, every lesson page, and home demos use `@jacare/ui` (`createI18n` + `LocaleToggle`) with **English** default, plus **pt-BR** and **es** (~1100 keys). Lesson: [`/i18n`](https://jacarejs.github.io/core/lab/#/i18n).
 
 **Playground note:** Lab `/playground` and Studio compile and run editor source with `new Function` in the browser. Treat that as a local sandbox — only paste code you trust.
+
+**CI:** GitHub Actions runs `yarn lab:build` on every PR so Lab pages (including `/nav` and `/bag`) cannot ship broken.
 
 ## Run
 
@@ -94,7 +98,7 @@ Complete catalog: [language-reference.md §3](../../docs/language-reference.md#3
 | `/language` | Reserved words, `@route`, `jacare-when`, runtime map, CLI |
 | `/binding-ir` | Binding IR · MountPlan · `check --bindings` · CPW |
 | `/reactivity` | `signal` / `pulse`, `computed` / `derive`, `effect`, `batch`, Patience, `untrack` |
-| `/bag` | `createBag`, `ripple`, shared cart across views |
+| `/bag` | Mesh in 30s — `createBag`, `${@bag/key}`, shared cart across `/bag` + `/bag/checkout` |
 | `/templates` | Text, attrs, `style---` |
 | `/bindings` | `bind-value`, `bind-checked`, `class-*`, Binding IR + CPW |
 | `/events` | `on-*`, `@*`, keyboard, pointer, stopPropagation |
@@ -105,7 +109,7 @@ Complete catalog: [language-reference.md §3](../../docs/language-reference.md#3
 | `/for` | Keyed lists, reorder, stable parents |
 | `/components` | Props, slots, contracts, `emit`, model `bind-*` |
 | `/css` | Scoped styles + isolation |
-| `/nav` | `createNav`, `createRoute`, `@route`, focus grip, guards, `routeHref` |
+| `/nav` | URL activates the screen — `createNav`, `${@route/…}`, bookmark/share, guards, `routeHref` |
 | `/forms` | `createForm`, Field, validate, submit, reset |
 | `/lifecycle` | `createLifecycle`, `registerScope` |
 | `/cookbook` | Tasks screen combining the pieces |

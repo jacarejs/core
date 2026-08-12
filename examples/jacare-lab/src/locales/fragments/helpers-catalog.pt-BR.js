@@ -178,7 +178,7 @@ export default {
     },
     createForm: {
       usage: "Campos reativos de formulário, validação e submit.",
-      about: "Constrói um formulário reativo a partir de um schema de campos (valor inicial + validate opcional). Cada campo se comporta como um pulse com .error(), .touched(), .dirty() e .blur(). handleSubmit(fn) valida e então chama fn(values). Combine os campos com bind-value na view.",
+      about: "Constrói um formulário reativo a partir de um schema de campos (valor inicial + validate opcional). Cada campo se comporta como um pulse com .error(), .touched(), .dirty() e .blur(). handleSubmit(fn) valida e então chama fn(values) — seguro ao desestruturar. bind-value em number preserva pulses number. Chame dispose() em forms dinâmicos. Combine os campos com bind-value na view.",
     },
     createLifecycle: {
       usage: "Hooks de montagem / ativação / desativação da tela.",

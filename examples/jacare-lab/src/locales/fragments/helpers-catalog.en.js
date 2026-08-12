@@ -178,7 +178,7 @@ export default {
     },
     createForm: {
       usage: "Reactive form fields, validation, submit.",
-      about: "Builds a reactive form from a field schema (initial value + optional validate). Each field behaves like a pulse with .error(), .touched(), .dirty(), and .blur(). handleSubmit(fn) validates then calls fn(values). Pair fields with bind-value in the view.",
+      about: "Builds a reactive form from a field schema (initial value + optional validate). Each field behaves like a pulse with .error(), .touched(), .dirty(), and .blur(). handleSubmit(fn) validates then calls fn(values) — safe to destructure. Number bind-value keeps number pulses. Call dispose() when you create forms dynamically. Pair fields with bind-value in the view.",
     },
     createLifecycle: {
       usage: "Screen mount / activate / deactivate hooks.",

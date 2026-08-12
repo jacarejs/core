@@ -5,7 +5,7 @@ export default {
     lead:
       'createForm cria campos apoiados em sinais, com validação, controle de alterações e um handler de submit pronto para usar.',
     tip:
-      'Field usa bind-value (prop de modelo) mais :error=${field.error()} para que o filho receba a mensagem como string. Checkboxes nativos ainda precisam de bind-checked em um pulse de topo — por isso newsletter fica ao lado do schema do formulário.',
+      'Inputs number mantêm pulses number (#60). handleSubmit é seguro ao desestruturar (#62). Chame form.dispose() em forms dinâmicos (#61). Field usa bind-value (prop de modelo) mais :error=${field.error()} para que o filho receba a mensagem como string. Checkboxes nativos ainda precisam de bind-checked em um pulse de topo — por isso newsletter fica ao lado do schema do formulário.',
     field: {
       name: 'Nome',
       email: 'E-mail',
