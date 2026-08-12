@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-bake
 .jacare
 .DS_Store
 *.local

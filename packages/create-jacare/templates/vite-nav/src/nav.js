@@ -1,12 +1,14 @@
-import { createNav, createRoute, lazy, screen } from '@jacare/core'
+import { createNav, createRoute, lazy } from '@jacare/core'
 import Shell from './shell.jcr'
-import Home from './pages/home.jcr'
 import NotFound from './pages/not-found.jcr'
 
 export const nav = createNav({
   layout: Shell,
   screens: {
-    '/': { use: screen(Home), title: 'Home · Jacaré' },
+    '/': {
+      use: lazy(() => import('./pages/home.jcr')),
+      title: 'Home · Jacaré',
+    },
     '/about': {
       use: lazy(() => import('./pages/about.jcr')),
       title: 'About · Jacaré',
@@ -17,4 +19,5 @@ export const nav = createNav({
 
 export const route = createRoute(nav.where)
 
+nav.warm('/')
 nav.warm('/about')

@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build as viteBuild, createServer } from 'vite'
 import { createJacareViteConfig, jacare } from '@jacare/vite-plugin'
+import { runBake } from './bake-cmd.js'
 import { flagBool, flagNumber, flagString, parseArgv } from './args.js'
 import { runCheck } from './check.js'
 import { compileOnce, compileWatch } from './compile-cmd.js'
@@ -24,6 +25,7 @@ Usage:
   jacare new <name> [--template=minimal|nav|todo|vite-minimal|vite-nav|vite-todo]
   jacare dev [--port=3000] [--open=false]
   jacare build
+  jacare bake
   jacare compile <file.jcr> [output.js] [--watch]
   jacare check [--bindings] [--routes] [--no-style] [--strict-style]
   jacare why <file.jcr:line>
@@ -31,6 +33,7 @@ Usage:
 Examples:
   jacare new my-shop --template=todo
   jacare dev --port=4000 --open=false
+  jacare bake
   jacare compile src/app.jcr --watch
   jacare why src/Shop.jcr:12
 `
@@ -63,6 +66,9 @@ async function main(): Promise<void> {
       return
     case 'build':
       await runBuild()
+      return
+    case 'bake':
+      process.exit(await runBake(process.cwd()))
       return
     case 'compile': {
       const input = positional[1]
